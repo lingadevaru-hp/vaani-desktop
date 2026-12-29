@@ -2,7 +2,7 @@
 
 ## Changes
 
-[#173](https://github.com/tover0314-w/opentypeless/issues/173) reports a cold-start
+[#173](https://github.com/lingadevaru-hp/vaani-desktop/issues/173) reports a cold-start
 data-load error on a modified Windows 1.1.92 build. The failing request was not
 identified, so its exact original cause cannot be declared proven.
 
@@ -20,7 +20,7 @@ invalid settings fail without creating the database or overwriting the settings.
 No fallback to default configuration is added. Frontend sources, styles, labels,
 the existing retry screen and its behavior are unchanged.
 
-[#179](https://github.com/tover0314-w/opentypeless/issues/179) also identifies a
+[#179](https://github.com/lingadevaru-hp/vaani-desktop/issues/179) also identifies a
 CSP restriction on the preferred native IPC transport. Add only `ipc:` and
 `http://ipc.localhost` to `connect-src`, as shown by the
 [official Tauri CSP documentation](https://v2.tauri.app/security/csp/). Preserve
@@ -54,8 +54,8 @@ tests with 2 existing ignored tests, plus all three standalone native cases.
 Headless Linux skips the native WebView executable but still compiles it;
 macOS and Windows execute it.
 
-The repair [CI/CD PR #34](https://github.com/toverwu-qaq/opentypeless/pull/34)
-is merged. [CI run 49114774108](https://github.com/toverwu-qaq/opentypeless/actions/runs/49114774108)
+The repair [CI/CD PR #34](https://github.com/lingadevaru-hp/vaani/pull/34)
+is merged. [CI run 49114774108](https://github.com/lingadevaru-hp/vaani/actions/runs/49114774108)
 passed Windows x64, macOS Intel, Linux x64 and Linux ARM64 checks, along with
 audits and CodeQL. Windows native logs explicitly confirm all three startup/CSP
 cases: successful first reads, invalid settings rejected before database creation,

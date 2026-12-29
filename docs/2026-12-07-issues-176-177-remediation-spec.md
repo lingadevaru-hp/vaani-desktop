@@ -1,7 +1,7 @@
 # Issues #176 / #177 修复 Spec
 
 - Date: 2026-12-07（Asia/Shanghai）
-- Repo: `tover0314-w/opentypeless`
+- Repo: `lingadevaru-hp/vaani-desktop`
 - Baseline: 本地 `4e5aedb` / v1.1.95；开始编写时工作区干净。
 - Status: **修复代码已实现，前端全量测试/生产构建和本机完整 Rust 单元测试/Clippy 已通过，Windows 静音模块交叉检查已通过；完整 Windows 构建、Windows 实机与收费 OpenAI 请求仍待验收。用户于 2026-12-08 授权同步 CI/CD 并发布 v1.1.96；发布流程进行中，尚未宣称正式版已发布。**
 - Follow-up: 2026-12-08 已修正新增操作按钮样式，完成实际前端组件的隔离离线界面验收，并重新编译、链接、打包含最新 UI 的 macOS 开发版；未安装、启动或替换用户现有应用。
@@ -12,8 +12,8 @@
 
 | Issue                                                                                              | 明确判断                                                                             | 用户实际受到的影响                                                                   | 原因                                                                              |
 | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------- |
-| [#176：Windows “Mute when Dictating” 无效](https://github.com/tover0314-w/opentypeless/issues/176) | **当前版本的确定性功能 bug**，不是用户配置错了                                       | Windows 上开关可以打开，但录音时播放中的声音不会被这个功能静音                       | 前端允许 Windows 使用，后端只实现了 macOS，Windows 会直接跳过处理                 |
-| [#177：OpenAI 默认模型停用及新模型兼容](https://github.com/tover0314-w/opentypeless/issues/177)    | **真实的预设维护问题，加上新模型请求参数不兼容**；不是说今天所有 OpenAI 调用已经失效 | 继续使用旧预设，官方停用后会无法润色/回答；直接换 GPT-6 也可能因请求参数被拒绝而失败 | OpenAI 预设仍是 `gpt-4o-mini`；请求构造未识别 GPT-6，仍发送不兼容的 `temperature` |
+| [#176：Windows “Mute when Dictating” 无效](https://github.com/lingadevaru-hp/vaani-desktop/issues/176) | **当前版本的确定性功能 bug**，不是用户配置错了                                       | Windows 上开关可以打开，但录音时播放中的声音不会被这个功能静音                       | 前端允许 Windows 使用，后端只实现了 macOS，Windows 会直接跳过处理                 |
+| [#177：OpenAI 默认模型停用及新模型兼容](https://github.com/lingadevaru-hp/vaani-desktop/issues/177)    | **真实的预设维护问题，加上新模型请求参数不兼容**；不是说今天所有 OpenAI 调用已经失效 | 继续使用旧预设，官方停用后会无法润色/回答；直接换 GPT-6 也可能因请求参数被拒绝而失败 | OpenAI 预设仍是 `gpt-4o-mini`；请求构造未识别 GPT-6，仍发送不兼容的 `temperature` |
 
 ### 1.1 #177 的时间和确定性边界
 
@@ -295,7 +295,7 @@ cargo test platform
 
 ### 2026-12-08 发布复查
 
-- 用户已授权以 `toverwu-qaq` 同步并运行独立 CI/CD 仓库，以 `tover0314-w` 发布 v1.1.96 并回复 issue。应用改动将同步到构建仓库，但保留其独立发布脚本。
+- 用户已授权以 `lingadevaru-hp` 同步并运行独立 CI/CD 仓库，以 `lingadevaru-hp` 发布 v1.1.96 并回复 issue。应用改动将同步到构建仓库，但保留其独立发布脚本。
 - 版本清单已统一为 1.1.96，版本验证通过；全量前端测试再次通过（239 个文件、3790 项），生产构建通过，脚本测试 81 项通过。全项目 ESLint 无错误（2 项既有警告），Prettier 与 diff 检查通过。
 - 复查发现旧 lockfile 中 `cross-spawn`、`ws` 和 `minimatch` 安全公告；仅更新这三个间接依赖至兼容的修复版本（7.1.2、8.23.1、11.0.11），`npm ci --ignore-scripts` 和 `npm audit --audit-level=high` 通过（0 个漏洞）。未跳过安全检查。
 - 完整 Windows 构建/链接与其他平台回归交由正式 CI；签名、notarization、provenance、updater 和资产完整性须通过独立生产流水线，不以本地开发包代替。

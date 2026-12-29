@@ -4,7 +4,7 @@
 
 Press a hotkey, speak in Kannada, Hindi, English or Hinglish, and Vaani turns what you said into a clean, ready-to-send message at your cursor — in WhatsApp, Gmail, Slack, Notepad, a browser, anywhere.
 
-Built by forking and rebranding [OpenTypeless](https://github.com/tover0314-w/opentypeless) (MIT), and pointing its default brain at a free Cloudflare Workers AI proxy (**Vaani Brain**): Whisper large-v3-turbo for speech, Llama 3.3 70B for rewriting.
+The default brain is **Vaani Brain** — a free Cloudflare Workers AI proxy: Whisper large-v3-turbo for speech, Llama 3.3 70B for rewriting. No API key to set up.
 
 ## What it does
 
@@ -13,7 +13,7 @@ Built by forking and rebranding [OpenTypeless](https://github.com/tover0314-w/op
 - **Any app** — the floating capsule does not steal focus; text is inserted with clipboard paste (or SendInput).
 - **Ask mode** — one-shot voice question, answer shown in a small window.
 - **No API key needed** — defaults point to `https://vaani-brain.thoshan.workers.dev/v1` with the shared key `vaani-free`. You can switch to your own provider (OpenAI, Groq, Gemini, Ollama, custom OpenAI-compatible) in Settings.
-- Tray icon, auto-start, history, dictionary, scenes, translation — inherited from OpenTypeless.
+- Tray icon, auto-start, history, dictionary, scenes, translation — all built in.
 
 ## Install (Windows 10/11)
 
@@ -48,7 +48,6 @@ npx tauri build --bundles nsis   # Windows installer
 
 GitHub Actions builds the Windows installer on `windows-latest` — see `.github/workflows/build-windows.yml` (run it from the Actions tab, or push a `v*` tag).
 
-## Credit / license
+## License
 
-- Upstream: [tover0314-w/opentypeless](https://github.com/tover0314-w/opentypeless), MIT License.
-- This fork: MIT. See `LICENSE` and `THIRD_PARTY_NOTICES.md`.
+MIT. See `LICENSE` and `THIRD_PARTY_NOTICES.md`.

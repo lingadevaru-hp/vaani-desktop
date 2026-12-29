@@ -22,7 +22,7 @@
 
 ## Problem Statement and Root Cause
 
-GitHub issue [#80](https://github.com/tover0314-w/opentypeless/issues/80) reports intermittent corrupted text on Windows 11 with toggle mode, keyboard simulation, and `Ctrl+Space`. The transcript stored in history is correct, while Firefox/Zen Browser receives Markdown shortcut effects such as bold and italic markers.
+GitHub issue [#80](https://github.com/lingadevaru-hp/vaani-desktop/issues/80) reports intermittent corrupted text on Windows 11 with toggle mode, keyboard simulation, and `Ctrl+Space`. The transcript stored in history is correct, while Firefox/Zen Browser receives Markdown shortcut effects such as bold and italic markers.
 
 The relevant event sequence is:
 

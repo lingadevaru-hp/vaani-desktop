@@ -15,8 +15,8 @@ The package declares Rust 1.90 or newer to match the patched desktop runtime and
 | Type | Process |
 |------|---------|
 | Bug fix / small improvement | Open a PR directly |
-| New feature / architecture change | Start a [Discussion](https://github.com/tover0314-w/opentypeless/discussions/categories/ideas) first |
-| Question / help | Post in [Q&A Discussions](https://github.com/tover0314-w/opentypeless/discussions/categories/q-a) |
+| New feature / architecture change | Start a [Discussion](https://github.com/lingadevaru-hp/vaani-desktop/discussions/categories/ideas) first |
+| Question / help | Post in [Q&A Discussions](https://github.com/lingadevaru-hp/vaani-desktop/discussions/categories/q-a) |
 
 ## Making Changes
 

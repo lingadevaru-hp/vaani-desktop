@@ -2,7 +2,7 @@
 
 Date: 2026-06-25
 Last confirmed: 2026-06-25 16:53 CST
-Repo: `tover0314-w/opentypeless`
+Repo: `lingadevaru-hp/vaani-desktop`
 Baseline branch: `main`
 Baseline commit: `1cfda30`
 Status: proposed
@@ -35,7 +35,7 @@ Local review context:
 2. `main` and `origin/main` both pointed at `1cfda30`.
 3. Current local worktree already had unrelated local edits before review; this spec does not revert or depend on them.
 4. Current local edits mainly add Volcengine/Doubao provider work and entitlement changes. They do not already contain Requesty, 60dB, Recordings, or microphone selector implementations.
-5. Temporary detached worktrees were used under `/tmp/opentypeless-pr-review.TYqvqR`.
+5. Temporary detached worktrees were used under `/tmp/vaani-pr-review.TYqvqR`.
 6. Latest reviewed PR heads:
    - #61 head `7179acf`, base `1cfda30`, mergeable but checks unstable.
    - #60 head `f3b43d0`, base `1cfda30`, mergeable but checks unstable.
@@ -59,7 +59,7 @@ Local review context:
 12. Later Rust checks/tests for #52/#53/#60/#61/current worktree hit local macOS filesystem/toolchain errors:
    - `failed to open object file: Operation not permitted`
    - `Unable to find libclang`
-   - The latest retry used `CARGO_TARGET_DIR=/tmp/opentypeless-cargo-check-current` and still failed while building third-party dependency archives such as `time-core`, `cfb`, and `html5ever`.
+   - The latest retry used `CARGO_TARGET_DIR=/tmp/vaani-cargo-check-current` and still failed while building third-party dependency archives such as `time-core`, `cfb`, and `html5ever`.
    These were local environment failures, not source-level assertion failures.
 13. GitHub checks for the reviewed PRs are currently red/unstable:
    - #61: `check`, `update-release-draft`, `welcome` failed.

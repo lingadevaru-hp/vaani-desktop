@@ -55,8 +55,8 @@ Signing and notarization do not certify feature parity, automatic text receipt,
 dependency security or cross-platform release readiness. Those gates remain
 independent.
 
-Vaani releases are built in `toverwu-qaq/opentypeless` and published to
-`tover0314-w/opentypeless`.
+Vaani releases are built in `lingadevaru-hp/vaani` and published to
+`lingadevaru-hp/vaani-desktop`.
 
 The legacy Release Drafter workflow is disabled in both repositories. If a
 same-tag draft was created before this change landed, release preflight refuses
@@ -64,7 +64,7 @@ to mutate it automatically; inspect and remove the stale draft before retrying.
 
 ## Required GitHub Secrets
 
-Set these secrets on `toverwu-qaq/opentypeless`, because that repository runs
+Set these secrets on `lingadevaru-hp/vaani`, because that repository runs
 the GitHub Actions workflow.
 
 macOS:
@@ -122,9 +122,9 @@ Windows SignPath:
 - `WINDOWS_EXPECTED_SIGNER_THUMBPRINT`: thumbprint of the trusted production Authenticode leaf certificate
 
 The SignPath project and GitHub trusted build system must point to
-`toverwu-qaq/opentypeless`, because that repository runs the GitHub Actions
+`lingadevaru-hp/vaani`, because that repository runs the GitHub Actions
 workflow and owns the GitHub artifact submitted to SignPath. Signed Windows
-artifacts are still published to `tover0314-w/opentypeless`.
+artifacts are still published to `lingadevaru-hp/vaani-desktop`.
 
 The Windows SignPath workflow uses the project's default artifact
 configuration. This default artifact configuration must have a `<zip-file>`
@@ -179,12 +179,12 @@ Generate a release-only GPG key, export it, and base64 encode it:
 
 ```bash
 gpg --full-gen-key
-gpg --armor --export-secret-keys "Vaani Release" > opentypeless-linux-private.asc
-openssl base64 -A -in opentypeless-linux-private.asc -out opentypeless-linux-private.asc.base64
+gpg --armor --export-secret-keys "Vaani Release" > vaani-linux-private.asc
+openssl base64 -A -in vaani-linux-private.asc -out vaani-linux-private.asc.base64
 gpg --list-secret-keys --keyid-format LONG
 ```
 
-Save `opentypeless-linux-private.asc.base64` as `LINUX_GPG_PRIVATE_KEY`, the
+Save `vaani-linux-private.asc.base64` as `LINUX_GPG_PRIVATE_KEY`, the
 fingerprint/key ID as `LINUX_GPG_KEY_ID`, and the passphrase as
 `LINUX_GPG_PASSPHRASE`.
 

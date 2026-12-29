@@ -4,7 +4,7 @@
 
 ## 发布准备（2026-12-11）
 
-用户已授权使用 `toverwu-qaq` 执行 CI/CD，再使用 `tover0314-w` 发布新 Release。版本已统一准备为 `1.1.98`。Windows 沿用原会话用户“先不要签名”的决定，使用流水线现有的 `unsigned` 模式，保留更新签名和完整产物校验。发布说明见 [`2026-12-11-release-v1.1.98-notes.md`](2026-12-11-release-v1.1.98-notes.md)。以下修复记录保留当时的验证状态；远端 CI/CD 和最终发布结果需以实际流水线及 Release 为准。
+用户已授权使用 `lingadevaru-hp` 执行 CI/CD，再使用 `lingadevaru-hp` 发布新 Release。版本已统一准备为 `1.1.98`。Windows 沿用原会话用户“先不要签名”的决定，使用流水线现有的 `unsigned` 模式，保留更新签名和完整产物校验。发布说明见 [`2026-12-11-release-v1.1.98-notes.md`](2026-12-11-release-v1.1.98-notes.md)。以下修复记录保留当时的验证状态；远端 CI/CD 和最终发布结果需以实际流水线及 Release 为准。
 
 ## 交接后的本地修复（2026-12-11）
 
@@ -27,7 +27,7 @@
 
 ## 修复前交接快照
 
-下一项工作是修复并验证 [Issue #179](https://github.com/tover0314-w/opentypeless/issues/179)：macOS 上胶囊空闲时仍持续查询光标，造成大量 WebKit 系统日志。
+下一项工作是修复并验证 [Issue #179](https://github.com/lingadevaru-hp/vaani-desktop/issues/179)：macOS 上胶囊空闲时仍持续查询光标，造成大量 WebKit 系统日志。
 
 **上一轮多次表示开始修复，但没有留下 #179 的代码或测试修改。不能把进度说明当作修复完成。** 初次交接仅补文档；随后完成的代码和测试见上节。
 
@@ -36,15 +36,15 @@
 - 本地分支：`codex/fix-openai-versioned-models`。
 - HEAD：`940090ee5a7ae8c85f508536b6ec6937866fc882`，版本 `1.1.97`。
 - 写入本文前工作区干净；`useCapsuleClickThrough.ts` 仍是持续轮询的旧实现。
-- #179 仍开放；已有贡献者 [PR #180](https://github.com/tover0314-w/opentypeless/pull/180)，仍开放、未合并。
-- PR 当前 head：`6fdc79c21617bdf997d5519ee680d5ac15363800`，来自 `Edric-cui/opentypeless` 的 `fix/idle-capsule-log-flood`，base 为上述 `940090e`。
+- #179 仍开放；已有贡献者 [PR #180](https://github.com/lingadevaru-hp/vaani-desktop/pull/180)，仍开放、未合并。
+- PR 当前 head：`6fdc79c21617bdf997d5519ee680d5ac15363800`，来自 `Edric-cui/vaani` 的 `fix/idle-capsule-log-flood`，base 为上述 `940090e`。
 
 ## 用户已经明确的约束
 
 - 不改 UI 样式、布局、文案或原有操作，不增加提示卡、迁移按钮和推荐内容。
 - 保留录音完成/取消按钮的点击和手型光标、装饰性空闲条的点击穿透，以及翻译菜单点外部关闭。
 - 原会话已经授权本地修复 #179；后来要求先交接。当前交接不包含提交、推送、合并 PR 或发版。
-- 如果后续继续发布，原会话约定 CI/CD 使用 `toverwu-qaq`，公开 Release 和 issue 回复使用 `tover0314-w`。这是历史约定，执行前仍要检查实际账号和目标。
+- 如果后续继续发布，原会话约定 CI/CD 使用 `lingadevaru-hp`，公开 Release 和 issue 回复使用 `lingadevaru-hp`。这是历史约定，执行前仍要检查实际账号和目标。
 
 ## 已确认的代码问题
 
@@ -115,7 +115,7 @@ PR 作者在 Node 25+ 使用 `--no-experimental-webstorage`，用于避免 Node 
 然后在 macOS 的实际应用中对照验证自动隐藏开启/关闭、空闲无提示、更新提示可点击、真实录音完成/取消、翻译菜单和错误状态。使用相同环境、采样窗口及进程实例比较系统日志，例如：
 
 ```sh
-/usr/bin/log show --last 1m --predicate 'process == "opentypeless"' | wc -l
+/usr/bin/log show --last 1m --predicate 'process == "vaani"' | wc -l
 ```
 
 记录构建版本、等待时长、采样时间和日志数量。单元测试只能证明 mock 下的调用行为；没有应用实测前，不能声称已经复现报告者的 51 行/分钟结果。完成报告要分别写清代码修复、本地自动化验证、实机交互/日志验证和发布状态。
@@ -124,10 +124,10 @@ PR 作者在 Node 25+ 使用 `--no-experimental-webstorage`，用于避免 Node 
 
 以下发布和验签信息来自原会话的交付记录，本次没有重新下载安装包或验签：
 
-- #177：版本化 OpenAI 模型识别修复已提交在 `940090e`，随 [v1.1.97 预发布](https://github.com/tover0314-w/opentypeless/releases/tag/v1.1.97) 交付；新增模型迁移 UI 已按用户要求移除。
+- #177：版本化 OpenAI 模型识别修复已提交在 `940090e`，随 [v1.1.97 预发布](https://github.com/lingadevaru-hp/vaani-desktop/releases/tag/v1.1.97) 交付；新增模型迁移 UI 已按用户要求移除。
 - v1.1.97：先交付 macOS、Linux，随后补发 Windows x64 的 EXE/MSI；不应继续沿用“Windows 尚未发布”的旧结论。
 - Windows 补包按用户决定跳过 Authenticode，保留 Tauri 更新签名。原会话记录两份包的 SHA-256 和 Tauri 签名通过，这次例外不代表今后都应跳过代码签名。
-- [#178 Windows 结束听写闪退](https://github.com/tover0314-w/opentypeless/issues/178)：原生快捷键回调已加固并随 v1.1.97 交付；2026-12-11 查询仍开放。没有 Windows 实机连续听写验收及崩溃调用栈，不能宣布根因已修复。
+- [#178 Windows 结束听写闪退](https://github.com/lingadevaru-hp/vaani-desktop/issues/178)：原生快捷键回调已加固并随 v1.1.97 交付；2026-12-11 查询仍开放。没有 Windows 实机连续听写验收及崩溃调用栈，不能宣布根因已修复。
 - #176：原会话记录 Windows 听写静音修复代码已交付，但没有 Windows 实机验收证据。
 
 相关历史方案：[`2026-12-09-issue-178-native-callback-hardening-spec.md`](2026-12-09-issue-178-native-callback-hardening-spec.md)、[`2026-12-09-issue-177-versioned-model-followup-spec.md`](2026-12-09-issue-177-versioned-model-followup-spec.md)、[`2026-12-07-issues-176-177-remediation-spec.md`](2026-12-07-issues-176-177-remediation-spec.md)。其中早于 Windows 补发的发布描述属于历史状态，交接时以原会话后续交付记录为准。

@@ -1,17 +1,17 @@
 # Open Issues Remediation Spec
 
 Date: 2026-06-26
-Repo: `tover0314-w/opentypeless`
+Repo: `lingadevaru-hp/vaani-desktop`
 Baseline: fetched `origin/main` on 2026-06-26; local checkout is `main...origin/main` with existing uncommitted work.
 
 ## 1. Summary
 
 当前打开的用户 issue 只有 4 个：
 
-- [#57 Remote Desktop portal popup on every recording (Wayland)](https://github.com/tover0314-w/opentypeless/issues/57)
-- [#58 Global hotkey does not register on Wayland](https://github.com/tover0314-w/opentypeless/issues/58)
-- [#59 Custom Polish Prompt / System Prompt support in AI Polish settings](https://github.com/tover0314-w/opentypeless/issues/59)
-- [#28 Add a summary UI + Doubao STT compatibility](https://github.com/tover0314-w/opentypeless/issues/28)
+- [#57 Remote Desktop portal popup on every recording (Wayland)](https://github.com/lingadevaru-hp/vaani-desktop/issues/57)
+- [#58 Global hotkey does not register on Wayland](https://github.com/lingadevaru-hp/vaani-desktop/issues/58)
+- [#59 Custom Polish Prompt / System Prompt support in AI Polish settings](https://github.com/lingadevaru-hp/vaani-desktop/issues/59)
+- [#28 Add a summary UI + Doubao STT compatibility](https://github.com/lingadevaru-hp/vaani-desktop/issues/28)
 
 建议优先级：
 
@@ -489,13 +489,13 @@ Doubao STT 不要和 usage summary 放同一个 PR。
 
 当前 open PR 里和这些 issue 相关的：
 
-- [#45 platform bugfixes](https://github.com/tover0314-w/opentypeless/pull/45)
+- [#45 platform bugfixes](https://github.com/lingadevaru-hp/vaani-desktop/pull/45)
   - 可能和 #57/#58 有历史关联，但目前是 draft/conflicting。不要直接以它为基线修；可以参考思路。
-- [#47 custom local whisper STT](https://github.com/tover0314-w/opentypeless/pull/47)
+- [#47 custom local whisper STT](https://github.com/lingadevaru-hp/vaani-desktop/pull/47)
   - 和 #28 Doubao 不直接重叠。
-- [#60 recordings](https://github.com/tover0314-w/opentypeless/pull/60)
+- [#60 recordings](https://github.com/lingadevaru-hp/vaani-desktop/pull/60)
   - 可能增加录音文件保存，对未来 usage summary 可以加“音频存储占用”，但本 spec 的 usage MVP 不依赖它。
-- [#53 60dB integration](https://github.com/tover0314-w/opentypeless/pull/53)
+- [#53 60dB integration](https://github.com/lingadevaru-hp/vaani-desktop/pull/53)
   - 和这 4 个 issue 无直接关系；之前已经单独修过一版，不要混进 issue PR。
 
 建议每个 issue/sub-issue 用独立 PR：

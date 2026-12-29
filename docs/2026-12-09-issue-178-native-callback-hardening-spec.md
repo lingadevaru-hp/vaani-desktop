@@ -2,7 +2,7 @@
 
 ## 结论与证据边界
 
-[Issue #178](https://github.com/tover0314-w/opentypeless/issues/178)报告 Windows 11 在结束听写时偶发退出，事件查看器给出 `0xc000041d`。报告场景为本地/自定义 Whisper、不启用 LLM。另有用户反馈从 v1.1.94 开始出现，回退 v1.1.93 后消失。
+[Issue #178](https://github.com/lingadevaru-hp/vaani-desktop/issues/178)报告 Windows 11 在结束听写时偶发退出，事件查看器给出 `0xc000041d`。报告场景为本地/自定义 Whisper、不启用 LLM。另有用户反馈从 v1.1.94 开始出现，回退 v1.1.93 后消失。
 
 **目前没有崩溃 dump 或符号化调用栈，不能确认根因，更不能宣布该 issue 已彻底修复。**
 

@@ -356,7 +356,7 @@ No forced update and no new modal are introduced.
 - provider capability matrix;
 - Rust-owned recording deadline;
 - WAV and Ogg/Opus transport selection;
-- TalkMore 10-minute managed maximum;
+- Vaani 10-minute managed maximum;
 - Vercel function and request-size handling;
 - Cloud authorization;
 - quota and billing calculations;
@@ -467,7 +467,7 @@ Expected tests:
 - locale-key parity tests
 - subscription-refresh policy tests
 
-No TalkMore server, database migration, Vercel configuration, or Rust capability-registry change is expected.
+No Vaani server, database migration, Vercel configuration, or Rust capability-registry change is expected.
 
 ## 9. Acceptance Criteria
 
@@ -492,7 +492,7 @@ No TalkMore server, database migration, Vercel configuration, or Rust capability
 - changing quota presentation or billing units;
 - bundling Local Whisper or a local model downloader;
 - changing provider limits;
-- changing the TalkMore Cloud price or entitlement model;
+- changing the Vaani Cloud price or entitlement model;
 - changing the existing Cloud promotional/access card;
 - changing Cloud audio encoding;
 - changing Issue #83 recording startup behavior;

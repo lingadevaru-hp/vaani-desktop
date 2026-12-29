@@ -2,7 +2,7 @@
 
 Date: 2026-06-16
 Last confirmed: 2026-06-16 20:55 CST
-Repo: `tover0314-w/opentypeless`
+Repo: `lingadevaru-hp/vaani-desktop`
 Baseline branch: `main`
 Baseline commit: `1cfda30`
 Status: Proposed

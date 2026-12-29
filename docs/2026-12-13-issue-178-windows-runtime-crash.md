@@ -2,12 +2,12 @@
 
 ## Evidence from the released binary
 
-Source report: [Vaani #178](https://github.com/tover0314-w/opentypeless/issues/178).
+Source report: [Vaani #178](https://github.com/lingadevaru-hp/vaani-desktop/issues/178).
 The original reporter reproduced the finish-dictation crash in 1.1.97 with both
 `0xc0000005` and `0xc000041d` at RVA `0xdf9bc7`. Another reporter recorded
 `0xc000001d` at RVA `0x422c0c` and also observed crashes while idle.
 
-Downloaded the original [Windows 1.1.97 CI artifact](https://github.com/toverwu-qaq/opentypeless/actions/runs/48348297017),
+Downloaded the original [Windows 1.1.97 CI artifact](https://github.com/lingadevaru-hp/vaani/actions/runs/48348297017),
 extracted the MSI cabinet with `olefile` and macOS `tar`, and inspected its PE
 exception table and x64 instructions with `pefile` and Capstone. The installed
 application has PE timestamp `0x6b198339`, matching both reports, and SHA-256
@@ -79,16 +79,16 @@ Local validation on macOS ARM64:
   archive, only `src/lib.rs` changes (46 additions, 16 deletions); the added
   files are the backport record and upstream formatting configuration.
 
-Remote verification is tracked in [CI/CD draft PR #32](https://github.com/toverwu-qaq/opentypeless/pull/32),
-the [Windows internal test-package run](https://github.com/toverwu-qaq/opentypeless/actions/runs/49074481513),
-and the [four-platform CI run](https://github.com/toverwu-qaq/opentypeless/actions/runs/49074894053).
+Remote verification is tracked in [CI/CD draft PR #32](https://github.com/lingadevaru-hp/vaani/pull/32),
+the [Windows internal test-package run](https://github.com/lingadevaru-hp/vaani/actions/runs/49074481513),
+and the [four-platform CI run](https://github.com/lingadevaru-hp/vaani/actions/runs/49074894053).
 Both remote runs completed successfully. The complete Windows CI run passed
 2,280 tests with 2 existing ignored tests, including
 `concurrent_handle_clones_do_not_release_the_owner_thread_event_loop`.
 Windows, macOS Intel, Linux x64 and Linux ARM64 native checks passed, as did
 frontend checks, dependency audits and CodeQL.
 
-The [internal Windows artifact](https://github.com/toverwu-qaq/opentypeless/actions/runs/49074481513/artifacts/16660436363)
+The [internal Windows artifact](https://github.com/lingadevaru-hp/vaani/actions/runs/49074481513/artifacts/16660436363)
 was downloaded and independently verified. Its ZIP is 90,160,292 bytes and
 matches the published Actions SHA-256
 `2b1081dbc6612a70576d37b668fafadf94dd5383822da7a5761e72a7ebec572d`.

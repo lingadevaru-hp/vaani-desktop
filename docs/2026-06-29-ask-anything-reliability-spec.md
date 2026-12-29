@@ -2,7 +2,7 @@
 
 Date: 2026-06-29
 Status: implemented; automated release checks passed on 2026-06-30; post-release platform smoke test still required
-Scope: Vaani desktop Ask Anything + talkmore cloud proxy
+Scope: Vaani desktop Ask Anything + vaani cloud proxy
 
 ## Executive Summary
 
@@ -48,7 +48,7 @@ Ask Anything 不能只修一个超时或弹窗问题。它是一条跨桌面端�
    - `stageKey = <operationId>:stt`
    - `requestType`
    - `clientVersion`
-3. talkmore `/api/proxy/stt` authenticates, reserves quota, calls Groq STT.
+3. vaani `/api/proxy/stt` authenticates, reserves quota, calls Groq STT.
 4. If STT provider fails, reservation is released and an error is returned.
 5. In AppSumo cloud words mode, empty transcript releases reservation.
 6. In legacy dual-meter mode, STT quota is adjusted to actual parsed duration after a successful STT call.
@@ -61,7 +61,7 @@ Ask Anything 不能只修一个超时或弹窗问题。它是一条跨桌面端�
    - `stageKey = <operationId>:ask`
    - `requestType = ask_anything`
    - `clientVersion`
-3. talkmore reserves ask stage quota before calling OpenRouter.
+3. vaani reserves ask stage quota before calling OpenRouter.
 4. On OpenRouter failure, reservation is released.
 5. On success, quota settles using question + answer cloud words and LLM token metadata.
 
@@ -125,9 +125,9 @@ Hard rules:
 4. Empty transcript must not call LLM.
 5. `question` validation must run before cloud ask reservation.
 6. Cloud ask output stays capped at `ASK_OUTPUT_TOKEN_LIMIT = 80`.
-7. talkmore AppSumo cloud words path must release reservations on provider failure.
-8. talkmore AppSumo cloud words path must release STT reservation on empty transcript.
-9. talkmore ask path must settle LLM tokens and provider/model only after success.
+7. vaani AppSumo cloud words path must release reservations on provider failure.
+8. vaani AppSumo cloud words path must release STT reservation on empty transcript.
+9. vaani ask path must settle LLM tokens and provider/model only after success.
 10. Repeated popup retries must not re-call STT or LLM.
 
 ## Current Code Evidence
@@ -141,11 +141,11 @@ Desktop:
 
 Cloud:
 
-1. `talkmore/src/app/api/proxy/stt/route.ts` rejects missing auth before paid STT API calls.
-2. `talkmore/src/app/api/proxy/stt/route.ts` releases AppSumo cloud reservation when STT returns empty text.
-3. `talkmore/src/app/api/proxy/ask/route.ts` caps output at `80` tokens.
-4. `talkmore/src/app/api/proxy/ask/route.ts` releases reservation when OpenRouter fails.
-5. `talkmore/src/lib/cloud-quota.ts` records cloud STT billable seconds and LLM tokens during settlement.
+1. `vaani/src/app/api/proxy/stt/route.ts` rejects missing auth before paid STT API calls.
+2. `vaani/src/app/api/proxy/stt/route.ts` releases AppSumo cloud reservation when STT returns empty text.
+3. `vaani/src/app/api/proxy/ask/route.ts` caps output at `80` tokens.
+4. `vaani/src/app/api/proxy/ask/route.ts` releases reservation when OpenRouter fails.
+5. `vaani/src/lib/cloud-quota.ts` records cloud STT billable seconds and LLM tokens during settlement.
 
 ## Required Implementation Tasks
 
@@ -222,9 +222,9 @@ Acceptance:
 
 Files:
 
-1. `talkmore/src/app/api/proxy/stt/route.ts`
-2. `talkmore/src/app/api/proxy/ask/route.ts`
-3. Existing or new talkmore API tests
+1. `vaani/src/app/api/proxy/stt/route.ts`
+2. `vaani/src/app/api/proxy/ask/route.ts`
+3. Existing or new vaani API tests
 
 Acceptance:
 
@@ -257,7 +257,7 @@ This feature is release-ready for CI packaging only when:
 
 1. Unit tests for pending popup and no-speech pass.
 2. Desktop build passes.
-3. talkmore build passes.
+3. vaani build passes.
 4. Cloud quota tests or direct deployment logs confirm no empty-speech LLM billing.
 5. No new release is published from partial local changes.
 

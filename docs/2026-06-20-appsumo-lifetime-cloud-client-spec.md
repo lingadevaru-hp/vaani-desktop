@@ -1,8 +1,8 @@
 # Vaani AppSumo Lifetime Cloud Client Spec
 
 Date: 2026-06-20
-Project: `opentypeless`
-Companion spec: `talkmore/docs/2026-06-20-appsumo-lifetime-cloud-api-spec.md`
+Project: `vaani`
+Companion spec: `vaani/docs/2026-06-20-appsumo-lifetime-cloud-api-spec.md`
 Status: proposed for implementation after AppSumo pricing approval
 
 ## 1. Executive Summary
@@ -28,7 +28,7 @@ Relevant implementation today:
 1. `src/lib/api.ts`
    - `SubscriptionStatus` only supports `plan: 'free' | 'pro'`.
    - Status payload is split into `sttSecondsUsed`, `sttSecondsLimit`, `llmTokensUsed`, and `llmTokensLimit`.
-   - `proxyLlm()` only sends `messages`; no mode metadata is sent to TalkMore.
+   - `proxyLlm()` only sends `messages`; no mode metadata is sent to Vaani.
 2. `src/stores/authStore.ts`
    - Auth state mirrors the token/hour quota model.
    - Quota warnings fire separately for STT and LLM at 90 percent.
@@ -79,14 +79,14 @@ Client decision:
 1. Show AppSumo license tier, cloud words used, cloud words limit, and reset date in Account and Upgrade surfaces.
 2. Replace customer-facing "STT hours" and "LLM k tokens" with one cloud words meter for managed cloud usage.
 3. Make over-quota behavior understandable: cloud quota used up, switch to BYOK or wait for reset.
-4. Preserve backward compatibility with the existing TalkMore status response during rollout.
+4. Preserve backward compatibility with the existing Vaani status response during rollout.
 5. Keep selected-text mode behavior explicit and testable.
-6. Send enough request metadata to TalkMore so the server can route models and quota accurately without parsing prompts only.
+6. Send enough request metadata to Vaani so the server can route models and quota accurately without parsing prompts only.
 7. Avoid promising unlimited managed cloud usage in the desktop UI.
 
 ## 5. Non-Goals
 
-1. Do not implement AppSumo license activation in the desktop app unless the web flow is unavailable. Activation should primarily happen on opentypeless.com.
+1. Do not implement AppSumo license activation in the desktop app unless the web flow is unavailable. Activation should primarily happen on vaani.thoshan.workers.dev.
 2. Do not remove BYOK providers.
 3. Do not expose model names, token counts, or provider internals to end users.
 4. Do not implement team seats in Vaani for this release.
@@ -123,7 +123,7 @@ Acceptance criteria:
 2. AppSumo accounts show `Lifetime license`, not `Renews`.
 3. AppSumo accounts show `Resets on <date>` for monthly cloud words.
 4. Monthly subscribers can still access the billing portal.
-5. AppSumo users do not see a generic "Manage subscription" portal button unless TalkMore returns a valid license management URL.
+5. AppSumo users do not see a generic "Manage subscription" portal button unless Vaani returns a valid license management URL.
 
 ### Story 2: User sees one cloud words meter
 
@@ -186,9 +186,9 @@ Acceptance criteria:
      }
    }
    ```
-2. TalkMore must continue to accept old clients without `context`.
+2. Vaani must continue to accept old clients without `context`.
 3. The context values must not include the actual selected text or transcript outside the existing `messages` payload.
-4. `operationId` is generated once per recording/voice pipeline and reused for the matching Cloud STT and Cloud LLM calls, so TalkMore can settle customer-facing cloud words once.
+4. `operationId` is generated once per recording/voice pipeline and reused for the matching Cloud STT and Cloud LLM calls, so Vaani can settle customer-facing cloud words once.
 5. Rust `AppType` must be explicitly mapped to lower-case strings: `email`, `chat`, `code`, `document`, `general`.
 6. Tests cover the serialized context for selected-text and non-selected-text flows.
 
@@ -220,7 +220,7 @@ Acceptance criteria:
 
 ## 8. API Contract
 
-Vaani should accept the new TalkMore status shape:
+Vaani should accept the new Vaani status shape:
 
 ```ts
 type SubscriptionStatus = {
@@ -288,7 +288,7 @@ Work:
 1. Expand `SubscriptionStatus`.
 2. Add `PlanId`, `PlanSource`, and `isPaidCloudPlan()` helper.
 3. Add cloud word fields to `AuthState`.
-4. Keep legacy STT/LLM fields until TalkMore is fully migrated.
+4. Keep legacy STT/LLM fields until Vaani is fully migrated.
 5. Replace `plan === 'pro'` checks in cloud-access UI with the helper.
 
 Tests:
@@ -333,7 +333,7 @@ Work:
 
 1. Update cloud provider copy from Pro-only to paid cloud access.
 2. Use AppSumo-compatible quota wording.
-3. Add a generic cloud quota exhausted error translation if TalkMore moves to `cloud_quota_exceeded`.
+3. Add a generic cloud quota exhausted error translation if Vaani moves to `cloud_quota_exceeded`.
 4. Keep `stt_quota_exceeded` and `llm_quota_exceeded` aliases for backward compatibility.
 
 Tests:
@@ -421,10 +421,10 @@ Guardrail metrics:
 | Risk                                       | Impact                                     | Mitigation                                                                                               |
 | ------------------------------------------ | ------------------------------------------ | -------------------------------------------------------------------------------------------------------- |
 | Users compare to unlimited Letterly        | Vaani may look capped               | Position BYOK as unlimited and privacy-friendly; position managed cloud as fair monthly included usage.  |
-| Lifetime heavy users max out quota forever | Negative unit economics                    | Enforce monthly reset, no rollover, request-level limits, abuse controls, and model routing in TalkMore. |
-| Old clients cannot parse AppSumo plans     | Paid users see wrong state                 | Keep old fields and add tolerant client parsing before TalkMore switches.                                |
+| Lifetime heavy users max out quota forever | Negative unit economics                    | Enforce monthly reset, no rollover, request-level limits, abuse controls, and model routing in Vaani. |
+| Old clients cannot parse AppSumo plans     | Paid users see wrong state                 | Keep old fields and add tolerant client parsing before Vaani switches.                                |
 | Showing model names creates support burden | Users ask for provider-specific guarantees | Hide model names; state that managed cloud routes to suitable production models.                         |
-| AppSumo refund not reflected in client     | Refunded users keep cloud access           | TalkMore spec owns license status; client must honor `licenseStatus !== 'active'`.                       |
+| AppSumo refund not reflected in client     | Refunded users keep cloud access           | Vaani spec owns license status; client must honor `licenseStatus !== 'active'`.                       |
 
 ## 13. Open Questions
 

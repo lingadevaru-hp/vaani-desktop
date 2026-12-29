@@ -2,12 +2,12 @@
 
 - Date: 2026-08-08
 - Status: Draft for user review; implementation has not started
-- Repository: `tover0314-w/opentypeless`
+- Repository: `lingadevaru-hp/vaani-desktop`
 - Baseline: `origin/main` at `b0062ac90ba8f0f1b1645d55971c01f2009896d6`
-- Related issue: [#90 Native command-only / disabled punctuation](https://github.com/tover0314-w/opentypeless/issues/90)
-- Related issue: [#87 Wayland direct text input](https://github.com/tover0314-w/opentypeless/issues/87)
-- Related discussion: [#93 Custom Whisper query-string endpoints](https://github.com/tover0314-w/opentypeless/discussions/93)
-- Related pull request: [#44 Deepgram truncation](https://github.com/tover0314-w/opentypeless/pull/44)
+- Related issue: [#90 Native command-only / disabled punctuation](https://github.com/lingadevaru-hp/vaani-desktop/issues/90)
+- Related issue: [#87 Wayland direct text input](https://github.com/lingadevaru-hp/vaani-desktop/issues/87)
+- Related discussion: [#93 Custom Whisper query-string endpoints](https://github.com/lingadevaru-hp/vaani-desktop/discussions/93)
+- Related pull request: [#44 Deepgram truncation](https://github.com/lingadevaru-hp/vaani-desktop/pull/44)
 
 > Update, 2026-08-29: the `wtype`-only Wayland design below is retained as historical context but is superseded for release by LIVE-41 in the Stripe/cloud reliability super spec. KDE Plasma/KWin Wayland uses `kwtype`; other Wayland compositors use `wtype`; X11 uses `xdotool`. Missing or failed helpers keep the clipboard fallback. PR #103's user-home helper is not executed.
 

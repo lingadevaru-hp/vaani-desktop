@@ -2,7 +2,7 @@
 
 ## 问题
 
-[Issue #177 最新评论](https://github.com/tover0314-w/opentypeless/issues/177#issuecomment-7523314100)指出：`gpt-6.1-terra` / `gpt-6.2-sol` 没有被识别为 GPT-6，导致发送不支持的 `temperature`，并沿用较短超时。旧识别规则也会把 `gpt-50` 误当作 GPT-5。
+[Issue #177 最新评论](https://github.com/lingadevaru-hp/vaani-desktop/issues/177#issuecomment-7523314100)指出：`gpt-6.1-terra` / `gpt-6.2-sol` 没有被识别为 GPT-6，导致发送不支持的 `temperature`，并沿用较短超时。旧识别规则也会把 `gpt-50` 误当作 GPT-5。
 
 这是请求兼容性问题，不需要在设置页增加一套停用、推荐和迁移操作。
 
