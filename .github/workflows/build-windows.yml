@@ -1,4 +1,4 @@
-name: Build Windows installer
+name: Build installers
 
 on:
   workflow_dispatch:
@@ -10,7 +10,7 @@ permissions:
   contents: write
 
 jobs:
-  build:
+  windows:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
@@ -40,8 +40,7 @@ jobs:
 
       - name: List artifacts
         shell: bash
-        run: |
-          ls -la src-tauri/target/release/bundle/nsis/ || true
+        run: ls -la src-tauri/target/release/bundle/nsis/ || true
 
       - name: Upload installer artifact
         uses: actions/upload-artifact@v4
@@ -54,4 +53,57 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: src-tauri/target/release/bundle/nsis/*.exe
+          generate_release_notes: true
+
+  linux:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Rust
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: 'src-tauri -> target'
+
+      - name: Install Linux system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            libwebkit2gtk-4.1-dev \
+            build-essential curl wget file patchelf \
+            libxdo-dev libssl-dev libayatana-appindicator3-dev \
+            librsvg2-dev libasound2-dev
+
+      - name: Install frontend deps
+        run: npm ci --no-audit --no-fund
+
+      - name: Build frontend
+        run: npm run build
+
+      - name: Build Tauri app (AppImage)
+        run: npx tauri build --bundles appimage
+        env:
+          CI: true
+
+      - name: List artifacts
+        run: ls -la src-tauri/target/release/bundle/appimage/ || true
+
+      - name: Upload AppImage artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: vaani-linux-appimage
+          path: src-tauri/target/release/bundle/appimage/*.AppImage
+
+      - name: Publish release (on tag)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: src-tauri/target/release/bundle/appimage/*.AppImage
           generate_release_notes: true
