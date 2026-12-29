@@ -13,7 +13,7 @@ use super::managed_audio::{
 use super::whisper_compat::WhisperCompatProvider;
 use super::{SttConfig, SttProvider, TranscriptEvent};
 
-/// Cloud STT provider that proxies audio through the talkmore-web API.
+/// Cloud STT provider that proxies audio through the vaani-web API.
 /// Auth token is passed via the api_key field. Quota is enforced server-side.
 pub struct CloudSttProvider {
     stt_config: Option<SttConfig>,
@@ -151,7 +151,7 @@ fn parse_cloud_transcript(body: &str) -> Result<Option<String>, AppError> {
 
 fn stream_serial(operation_id: Option<&str>) -> u32 {
     let mut hash = 0x811c_9dc5u32;
-    for byte in operation_id.unwrap_or("opentypeless-cloud-stt").bytes() {
+    for byte in operation_id.unwrap_or("vaani-cloud-stt").bytes() {
         hash ^= u32::from(byte);
         hash = hash.wrapping_mul(0x0100_0193);
     }

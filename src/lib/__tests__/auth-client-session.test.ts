@@ -463,7 +463,7 @@ describe('auth client cloud session transport', () => {
   it('sends password setup through the authenticated custom endpoint', async () => {
     await setVaaniPassword('synthetic-password')
     const [url, init] = vi.mocked(fetch).mock.calls[0]!
-    expect(String(url)).toBe(`${API_BASE_URL}/api/opentypeless/auth/set-password`)
+    expect(String(url)).toBe(`${API_BASE_URL}/api/vaani/auth/set-password`)
     expect(init?.method).toBe('POST')
     expect(init?.credentials).toBe('include')
     expect(JSON.parse(String(init?.body))).toEqual({ newPassword: 'synthetic-password' })

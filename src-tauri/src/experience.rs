@@ -961,7 +961,7 @@ mod tests {
             let headers = headers.to_ascii_lowercase();
             assert!(headers.contains(&format!("authorization: bearer {token}")));
             assert!(headers.contains(&format!(
-                "x-opentypeless-version: {}",
+                "x-vaani-version: {}",
                 crate::desktop_client_version()
             )));
             assert_eq!(
@@ -1006,7 +1006,7 @@ mod tests {
     #[test]
     fn local_queue_is_bounded_content_free_and_does_not_serialize_owner_in_upload() {
         let dir = std::env::temp_dir().join(format!(
-            "opentypeless-experience-test-{}",
+            "vaani-experience-test-{}",
             uuid::Uuid::new_v4()
         ));
         std::fs::create_dir_all(&dir).unwrap();

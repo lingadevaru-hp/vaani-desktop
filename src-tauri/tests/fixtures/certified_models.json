@@ -4,7 +4,7 @@
   "models": [
     {
       "provider": "cloud",
-      "baseUrl": "https://www.opentypeless.com/api/proxy",
+      "baseUrl": "https://vaani.thoshan.workers.dev/api/proxy",
       "model": "default",
       "capability": "certified"
     }

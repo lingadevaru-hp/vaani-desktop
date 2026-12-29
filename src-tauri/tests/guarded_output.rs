@@ -1,4 +1,4 @@
-pub use opentypeless_lib::{error, output};
+pub use vaani_lib::{error, output};
 
 #[path = "../src/output/guarded.rs"]
 mod guarded;

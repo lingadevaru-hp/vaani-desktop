@@ -106,7 +106,7 @@ if ($LASTEXITCODE -ne 0) {
 }
 
 if (-not $releaseExists) {
-  gh release create $tagName --repo $releaseRepo --title "OpenTypeless $tagName" --notes 'See the assets below to download and install.' --prerelease
+  gh release create $tagName --repo $releaseRepo --title "Vaani $tagName" --notes 'See the assets below to download and install.' --prerelease
   if ($LASTEXITCODE -ne 0) {
     throw "Failed to create release $tagName in $releaseRepo."
   }

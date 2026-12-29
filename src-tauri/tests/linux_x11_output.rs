@@ -39,8 +39,8 @@ fn x11_keyboard_output_sends_unicode_and_shortcuts_without_libxdo() {
         .check()
         .unwrap();
     assert!(matches!(
-        opentypeless_lib::selection::capture_x11_dictation_selection(&|| true),
-        Err(opentypeless_lib::selection::SelectionError::SelectionUnconfirmed)
+        vaani_lib::selection::capture_x11_dictation_selection(&|| true),
+        Err(vaani_lib::selection::SelectionError::SelectionUnconfirmed)
     ));
     connection
         .set_input_focus(InputFocus::PARENT, window, x11rb::CURRENT_TIME)
@@ -50,7 +50,7 @@ fn x11_keyboard_output_sends_unicode_and_shortcuts_without_libxdo() {
 
     // An empty PRIMARY must not send Ctrl+C (which interrupts a terminal) or
     // require a clipboard owner. Any extra keypress will also fail the checks below.
-    let selection = opentypeless_lib::selection::capture_x11_dictation_selection(&|| true)
+    let selection = vaani_lib::selection::capture_x11_dictation_selection(&|| true)
         .expect("ordinary dictation with no X11 selection should continue");
     assert_eq!(selection.into_checked(), Ok(None));
 

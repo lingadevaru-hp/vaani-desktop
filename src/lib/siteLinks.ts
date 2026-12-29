@@ -2,7 +2,7 @@ import { UI_LANGUAGES } from './constants'
 
 export type SitePage = 'privacy' | 'terms' | 'download'
 
-const SITE_ORIGIN = 'https://www.opentypeless.com'
+const SITE_ORIGIN = 'https://vaani.thoshan.workers.dev'
 
 /** The site only serves these pages under a locale prefix; unknown languages fall back to English. */
 export function siteUrl(page: SitePage, language: string): string {

@@ -951,7 +951,7 @@ describe('AccountPage password controls', () => {
     fireEvent.click(screen.getByRole('button', { name: '发送重置链接' }))
 
     await waitFor(() => {
-      expect(openUrl).toHaveBeenCalledWith('https://www.opentypeless.com/zh/login?mode=forgot')
+      expect(openUrl).toHaveBeenCalledWith('https://vaani.thoshan.workers.dev/zh/login?mode=forgot')
     })
     expect(requestPasswordReset).not.toHaveBeenCalled()
   })
@@ -1792,13 +1792,13 @@ describe('AccountPage password controls', () => {
     })
     const cloudHistory = [{ id: 1, raw_text: 'cloud raw' }]
     const cloudDictionary = {
-      entries: [{ id: 2, word: 'TalkMore', pronunciation: null }],
-      correction_rules: [{ id: 3, pattern: 'talk more', replacement: 'TalkMore', enabled: true }],
+      entries: [{ id: 2, word: 'Vaani', pronunciation: null }],
+      correction_rules: [{ id: 3, pattern: 'talk more', replacement: 'Vaani', enabled: true }],
     }
     const restoredHistory = [{ id: 11, raw_text: 'persisted raw' }]
-    const restoredDictionary = [{ id: 12, word: 'TalkMore', pronunciation: null }]
+    const restoredDictionary = [{ id: 12, word: 'Vaani', pronunciation: null }]
     const restoredCorrections = [
-      { id: 13, pattern: 'talk more', replacement: 'TalkMore', enabled: true },
+      { id: 13, pattern: 'talk more', replacement: 'Vaani', enabled: true },
     ]
     vi.mocked(api.downloadBackup).mockResolvedValue({
       history: cloudHistory,

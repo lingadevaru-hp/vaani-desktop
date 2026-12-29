@@ -12,7 +12,7 @@ pub(crate) fn build(
     // Prepare every state read by the first renderer here, before App::run.
     let directory = app.path().app_data_dir()?;
     std::fs::create_dir_all(&directory)?;
-    let database = directory.join("opentypeless.db");
+    let database = directory.join("vaani.db");
     let config = storage::ConfigManager::new(app.handle().clone());
     tauri::async_runtime::block_on(config.load())
         .context("Failed to initialize startup settings")?;

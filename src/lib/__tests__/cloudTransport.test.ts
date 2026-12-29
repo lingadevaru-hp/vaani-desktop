@@ -12,14 +12,14 @@ describe('development cloud transport', () => {
     async (development) => {
       vi.stubEnv('DEV', development)
       vi.stubEnv('MODE', development ? 'development' : 'production')
-      vi.stubEnv('VITE_API_BASE_URL', 'https://www.opentypeless.com')
+      vi.stubEnv('VITE_API_BASE_URL', 'https://vaani.thoshan.workers.dev')
       const fetchMock = vi.fn().mockResolvedValue(new Response('null'))
       vi.stubGlobal('fetch', fetchMock)
       for (const destination of [
         'https://untrusted.example.test/api/backup/upload',
-        'http://www.opentypeless.com/api/backup/upload',
-        'https://www.opentypeless.com:444/api/backup/upload',
-        'https://user:password@www.opentypeless.com/api/backup/upload',
+        'http://vaani.thoshan.workers.dev/api/backup/upload',
+        'https://vaani.thoshan.workers.dev:444/api/backup/upload',
+        'https://user:password@vaani.thoshan.workers.dev/api/backup/upload',
       ]) {
         await expect(
           cloudFetch(destination, {
@@ -52,7 +52,7 @@ describe('development cloud transport', () => {
     vi.stubGlobal('fetch', fetchMock)
     const body = new FormData()
     body.append('audio', new Blob(['synthetic-audio']))
-    await cloudFetch('https://www.opentypeless.com/api/proxy/stt', {
+    await cloudFetch('https://vaani.thoshan.workers.dev/api/proxy/stt', {
       method: 'POST',
       body,
       headers: { Authorization: 'Bearer synthetic-token' },
@@ -65,7 +65,7 @@ describe('development cloud transport', () => {
   it('preserves authentication headers and fetch options in development', async () => {
     vi.stubEnv('DEV', true)
     vi.stubEnv('MODE', 'development')
-    vi.stubEnv('VITE_API_BASE_URL', 'https://www.opentypeless.com')
+    vi.stubEnv('VITE_API_BASE_URL', 'https://vaani.thoshan.workers.dev')
     const fetchMock = vi.fn().mockResolvedValue(new Response('null'))
     vi.stubGlobal('fetch', fetchMock)
     const options: RequestInit = {
@@ -73,8 +73,8 @@ describe('development cloud transport', () => {
       headers: { Authorization: 'Bearer test-token' },
       signal: new AbortController().signal,
     }
-    await cloudFetch('https://www.opentypeless.com/api/auth/get-session', options)
-    expect(fetchMock).toHaveBeenCalledWith('/__opentypeless_cloud/api/auth/get-session', {
+    await cloudFetch('https://vaani.thoshan.workers.dev/api/auth/get-session', options)
+    expect(fetchMock).toHaveBeenCalledWith('/__vaani_cloud/api/auth/get-session', {
       ...options,
       redirect: 'error',
     })
@@ -83,11 +83,11 @@ describe('development cloud transport', () => {
   it('leaves the production cloud request URL intact', async () => {
     vi.stubEnv('DEV', false)
     vi.stubEnv('MODE', 'production')
-    vi.stubEnv('VITE_API_BASE_URL', 'https://www.opentypeless.com')
+    vi.stubEnv('VITE_API_BASE_URL', 'https://vaani.thoshan.workers.dev')
     const fetchMock = vi.fn().mockResolvedValue(new Response('null'))
     vi.stubGlobal('fetch', fetchMock)
-    await cloudFetch('https://www.opentypeless.com/api/subscription/status')
-    expect(fetchMock).toHaveBeenCalledWith('https://www.opentypeless.com/api/subscription/status', {
+    await cloudFetch('https://vaani.thoshan.workers.dev/api/subscription/status')
+    expect(fetchMock).toHaveBeenCalledWith('https://vaani.thoshan.workers.dev/api/subscription/status', {
       redirect: 'error',
     })
   })
@@ -95,25 +95,25 @@ describe('development cloud transport', () => {
   it('uses same-origin development transport only for the configured API', () => {
     expect(
       cloudRequestUrl(
-        'https://www.opentypeless.com/api/auth/get-session?refresh=true',
-        'https://www.opentypeless.com',
+        'https://vaani.thoshan.workers.dev/api/auth/get-session?refresh=true',
+        'https://vaani.thoshan.workers.dev',
         true,
       ),
-    ).toBe('/__opentypeless_cloud/api/auth/get-session?refresh=true')
+    ).toBe('/__vaani_cloud/api/auth/get-session?refresh=true')
     expect(
       cloudRequestUrl(
         'https://elsewhere.example/api/auth/get-session',
-        'https://www.opentypeless.com',
+        'https://vaani.thoshan.workers.dev',
         true,
       ),
     ).toBe('https://elsewhere.example/api/auth/get-session')
   })
 
   it('does not route production requests or external OAuth links through Vite', () => {
-    const url = 'https://www.opentypeless.com/api/auth/get-session'
-    expect(cloudRequestUrl(url, 'https://www.opentypeless.com', false)).toBe(url)
-    const website = 'https://www.opentypeless.com/account'
-    expect(cloudRequestUrl(website, 'https://www.opentypeless.com', true)).toBe(website)
+    const url = 'https://vaani.thoshan.workers.dev/api/auth/get-session'
+    expect(cloudRequestUrl(url, 'https://vaani.thoshan.workers.dev', false)).toBe(url)
+    const website = 'https://vaani.thoshan.workers.dev/account'
+    expect(cloudRequestUrl(website, 'https://vaani.thoshan.workers.dev', true)).toBe(website)
   })
 
   it('keeps explicitly configured API path prefixes and query strings', () => {
@@ -123,7 +123,7 @@ describe('development cloud transport', () => {
         'https://example.test/cloud/',
         true,
       ),
-    ).toBe('/__opentypeless_cloud/api/subscription/status')
+    ).toBe('/__vaani_cloud/api/subscription/status')
     expect(
       cloudRequestUrl(
         'https://example.test/cloud-other/api/status',

@@ -1,4 +1,4 @@
-use opentypeless_lib::{storage, HotkeyRegistrationError};
+use vaani_lib::{storage, HotkeyRegistrationError};
 use std::borrow::Cow;
 use std::path::Path;
 use tauri::utils::assets::{AssetKey, AssetsIter, CspHash};
@@ -82,7 +82,7 @@ fn run_case(case: &str, directory: &Path) {
     std::fs::write(&settings, bytes).unwrap();
     let mut context = tauri::test::mock_context(ProbeAssets);
     context.config_mut().identifier =
-        format!("com.opentypeless.startup.{}", uuid::Uuid::new_v4().simple());
+        format!("com.vaani.startup.{}", uuid::Uuid::new_v4().simple());
     context.config_mut().app.app_directories_override =
         Some(tauri::utils::config::AppDirectoriesOverride::Root(
             directory.to_string_lossy().into_owned().into(),
@@ -107,12 +107,12 @@ fn run_case(case: &str, directory: &Path) {
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
-            opentypeless_lib::commands::config::load_onboarding_completed,
-            opentypeless_lib::commands::config::get_config_commit,
-            opentypeless_lib::commands::history::get_history,
-            opentypeless_lib::commands::dictionary::get_dictionary,
-            opentypeless_lib::commands::dictionary::get_correction_rules,
-            opentypeless_lib::commands::misc::get_hotkey_registration_error,
+            vaani_lib::commands::config::load_onboarding_completed,
+            vaani_lib::commands::config::get_config_commit,
+            vaani_lib::commands::history::get_history,
+            vaani_lib::commands::dictionary::get_dictionary,
+            vaani_lib::commands::dictionary::get_correction_rules,
+            vaani_lib::commands::misc::get_hotkey_registration_error,
             startup_probe_result
         ]);
     let result = startup::build(builder, context);
@@ -121,7 +121,7 @@ fn run_case(case: &str, directory: &Path) {
             result.is_err(),
             "invalid settings must fail before renderer/database startup"
         );
-        assert!(!directory.join("opentypeless.db").exists());
+        assert!(!directory.join("vaani.db").exists());
         assert_eq!(std::fs::read(settings).unwrap(), bytes);
         println!("invalid settings rejected before database creation");
         return;
@@ -134,7 +134,7 @@ fn run_case(case: &str, directory: &Path) {
     let config = app.state::<storage::ConfigManager>();
     assert!(app.try_state::<HotkeyRegistrationError>().is_some());
     tauri::async_runtime::block_on(async {
-        let commit = opentypeless_lib::commands::config::get_config_commit(config)
+        let commit = vaani_lib::commands::config::get_config_commit(config)
             .await
             .unwrap();
         assert_eq!(commit.revision, 0);
@@ -149,7 +149,7 @@ fn run_case(case: &str, directory: &Path) {
         assert!(dictionary.correction_rules().await.unwrap().is_empty());
     });
     assert_eq!(
-        opentypeless_lib::commands::misc::get_hotkey_registration_error(app.state()),
+        vaani_lib::commands::misc::get_hotkey_registration_error(app.state()),
         None
     );
     println!("first startup reads succeeded before configured WebViews exist");
@@ -178,7 +178,7 @@ fn main() {
     // Fixtures are isolated from the installed app, including its credential store.
     for case in ["first-read", "invalid-settings", "first-page-csp"] {
         let directory =
-            std::env::temp_dir().join(format!("opentypeless-startup-{}", uuid::Uuid::new_v4()));
+            std::env::temp_dir().join(format!("vaani-startup-{}", uuid::Uuid::new_v4()));
         let status = std::process::Command::new(std::env::current_exe().unwrap())
             .arg("--startup-case")
             .arg(case)

@@ -9,7 +9,7 @@ use super::{
     prompt, protocol, ChunkCallback, LlmConfig, LlmProvider, PolishRequest, PolishResponse,
 };
 
-/// Cloud LLM provider that proxies requests through the talkmore-web API.
+/// Cloud LLM provider that proxies requests through the vaani-web API.
 /// Auth token is passed via the api_key field in LlmConfig. Quota is enforced server-side.
 pub struct CloudLlmProvider {
     client: Client,
@@ -426,7 +426,7 @@ mod tests {
         let provider = CloudLlmProvider::with_client(
             Client::builder()
                 .no_proxy()
-                .resolve("www.opentypeless.com", "127.0.0.1:9".parse().unwrap())
+                .resolve("vaani.thoshan.workers.dev", "127.0.0.1:9".parse().unwrap())
                 .timeout(std::time::Duration::from_millis(100))
                 .build()
                 .unwrap(),

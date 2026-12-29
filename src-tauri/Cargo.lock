@@ -3369,7 +3369,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "opentypeless"
+name = "vaani"
 version = "1.1.104"
 dependencies = [
  "anyhow",

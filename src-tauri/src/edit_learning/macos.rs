@@ -467,7 +467,7 @@ mod tests {
 
     #[test]
     fn null_owned_resource_is_rejected_without_running_its_destructor() {
-        const CHILD_MARKER: &str = "OPENTYPELESS_NULL_CF_RESOURCE_TEST";
+        const CHILD_MARKER: &str = "VAANI_NULL_CF_RESOURCE_TEST";
         if std::env::var(CHILD_MARKER).as_deref() == Ok("1") {
             assert!(super::Owned::new(std::ptr::null()).is_none());
             return;

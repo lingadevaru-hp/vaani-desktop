@@ -242,7 +242,7 @@ describe('release version wiring', () => {
     expect(dependencyLock.packages[''].version).toBe(packageJson.version)
     const nativePackage = cargoLock
       .split('[[package]]')
-      .find((block) => block.includes('name = "opentypeless"\n'))
+      .find((block) => block.includes('name = "vaani"\n'))
     expect(nativePackage).toContain(`version = "${packageJson.version}"`)
     const nativeManifestPackage = cargoManifestSource
       .split(/^\[package\]\s*$/m)[1]

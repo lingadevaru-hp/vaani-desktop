@@ -7,7 +7,7 @@ const host = process.env.TAURI_DEV_HOST
 
 export default defineConfig(async ({ mode }) => {
   const environment = loadEnv(mode, '.', '')
-  const apiBase = environment.VITE_API_BASE_URL ?? 'https://www.opentypeless.com'
+  const apiBase = environment.VITE_API_BASE_URL ?? 'https://vaani.thoshan.workers.dev'
   const target = new URL(apiBase)
   if (target.protocol !== 'https:' && target.protocol !== 'http:') {
     throw new Error('VITE_API_BASE_URL must use HTTP or HTTPS')
@@ -23,12 +23,12 @@ export default defineConfig(async ({ mode }) => {
       strictPort: true,
       host: host || false,
       proxy: {
-        '^/__opentypeless_cloud/api/': {
+        '^/__vaani_cloud/api/': {
           target: target.origin,
           changeOrigin: true,
           cookieDomainRewrite: '',
           rewrite: (path) =>
-            `${target.pathname.replace(/\/$/, '')}${path.replace(/^\/__opentypeless_cloud/, '')}`,
+            `${target.pathname.replace(/\/$/, '')}${path.replace(/^\/__vaani_cloud/, '')}`,
           configure: (proxy) => {
             proxy.on('proxyReq', (request) => {
               request.setHeader('Origin', 'tauri://localhost')

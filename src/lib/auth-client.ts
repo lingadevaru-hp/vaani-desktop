@@ -66,7 +66,7 @@ async function readAuthError(response: Response): Promise<unknown> {
   }
 }
 
-async function openTypelessAuthRequest(
+async function vaaniAuthRequest(
   path: string,
   body: unknown,
   secret?: string,
@@ -129,12 +129,12 @@ async function openTypelessAuthRequest(
 }
 
 export function requestVaaniPasswordReset(email: string, locale: string): Promise<void> {
-  return openTypelessAuthRequest('/api/opentypeless/auth/request-password-reset', { email, locale })
+  return vaaniAuthRequest('/api/vaani/auth/request-password-reset', { email, locale })
 }
 
 export function setVaaniPassword(newPassword: string): Promise<void> {
-  return openTypelessAuthRequest(
-    '/api/opentypeless/auth/set-password',
+  return vaaniAuthRequest(
+    '/api/vaani/auth/set-password',
     { newPassword },
     newPassword,
   )

@@ -5,7 +5,7 @@ use serde::{Deserialize, Serialize};
 use crate::storage::AppConfig;
 
 // A local macOS preview can use a separate Keychain service for a clean sign-in.
-const SERVICE_NAME: &str = match option_env!("OPENTYPELESS_PREVIEW_KEYCHAIN_SERVICE") {
+const SERVICE_NAME: &str = match option_env!("VAANI_PREVIEW_KEYCHAIN_SERVICE") {
     Some(name) if cfg!(all(debug_assertions, target_os = "macos")) && !name.is_empty() => name,
     _ => "Vaani",
 };

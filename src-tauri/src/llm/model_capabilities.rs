@@ -89,7 +89,7 @@ mod tests {
     use super::*;
     use crate::llm::prompt::CONTEXT_PROMPT_VERSION;
 
-    const MANAGED_BASE: &str = "https://www.opentypeless.com/api/proxy";
+    const MANAGED_BASE: &str = "https://vaani.thoshan.workers.dev/api/proxy";
 
     #[test]
     fn model_capabilities_requires_exact_certified_tuple() {

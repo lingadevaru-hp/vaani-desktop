@@ -87,7 +87,7 @@ use tracing_subscriber::EnvFilter;
 use std::sync::{Arc, Mutex};
 
 /// Default cloud API base URL. Override with the `API_BASE_URL` environment variable.
-pub const DEFAULT_API_BASE_URL: &str = "https://www.opentypeless.com";
+pub const DEFAULT_API_BASE_URL: &str = "https://vaani.thoshan.workers.dev";
 pub const CLIENT_VERSION_HEADER: &str = "X-Vaani-Version";
 const HTTP_POOL_IDLE_TIMEOUT_SECS: u64 = 10 * 60;
 const HTTP_TCP_KEEPALIVE_SECS: u64 = 60;
@@ -1174,7 +1174,7 @@ mod tests {
 
     #[test]
     fn cli_action_parser_supports_first_and_later_instance_arguments() {
-        let toggle = vec!["/usr/bin/opentypeless".to_string(), "toggle".to_string()];
+        let toggle = vec!["/usr/bin/vaani".to_string(), "toggle".to_string()];
         let ask = vec!["Vaani.exe".to_string(), "ask".to_string()];
 
         assert_eq!(parse_cli_action(&toggle), Some(CliAction::Toggle));
@@ -1184,11 +1184,11 @@ mod tests {
     #[test]
     fn cli_action_parser_does_not_hijack_deep_links_or_ambiguous_commands() {
         let deep_link = vec![
-            "opentypeless".to_string(),
-            "opentypeless://auth/callback?mode=toggle".to_string(),
+            "vaani".to_string(),
+            "vaani://auth/callback?mode=toggle".to_string(),
         ];
         let ambiguous = vec![
-            "opentypeless".to_string(),
+            "vaani".to_string(),
             "toggle".to_string(),
             "ask".to_string(),
         ];
@@ -1608,10 +1608,10 @@ fn apply_linux_workarounds() {
         let env = LinuxLaunchEnv::current();
         let plan = linux_workaround_plan(
             &env,
-            env_flag_enabled("OPENTYPELESS_DISABLE_WEBKIT_DMABUF"),
-            env_flag_enabled("OPENTYPELESS_DISABLE_WEBKIT_COMPOSITING"),
-            env_flag_enabled("OPENTYPELESS_FORCE_GDK_X11"),
-            env_flag_enabled("OPENTYPELESS_FORCE_SOFTWARE_GL"),
+            env_flag_enabled("VAANI_DISABLE_WEBKIT_DMABUF"),
+            env_flag_enabled("VAANI_DISABLE_WEBKIT_COMPOSITING"),
+            env_flag_enabled("VAANI_FORCE_GDK_X11"),
+            env_flag_enabled("VAANI_FORCE_SOFTWARE_GL"),
         );
 
         if plan.disable_dmabuf {
@@ -1950,7 +1950,7 @@ pub fn run() {
     tracing_subscriber::fmt()
         .with_env_filter(
             EnvFilter::from_default_env().add_directive(
-                "opentypeless=debug"
+                "vaani=debug"
                     .parse()
                     .expect("static directive is valid"),
             ),

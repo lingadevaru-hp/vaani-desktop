@@ -18,11 +18,11 @@ export const APP_NAME = 'Vaani'
 export const APP_VERSION = import.meta.env.VITE_APP_VERSION ?? `v${packageVersion}`
 export const CLIENT_VERSION_HEADER = 'X-Vaani-Version'
 export const APP_VERSION_HEADER_VALUE = APP_VERSION.replace(/^v/i, '')
-export const APP_REPO_URL = 'https://github.com/tover0314-w/opentypeless'
-export const APP_LICENSE_URL = 'https://github.com/tover0314-w/opentypeless/blob/main/LICENSE'
-// Cloud API base URL — defaults to www.opentypeless.com but can be overridden via VITE_API_BASE_URL env var.
+export const APP_REPO_URL = 'https://github.com/lingadevaru-hp/vaani'
+export const APP_LICENSE_URL = 'https://github.com/lingadevaru-hp/vaani/blob/main/LICENSE'
+// Cloud API base URL — defaults to vaani.thoshan.workers.dev but can be overridden via VITE_API_BASE_URL env var.
 // All core features (BYOK mode) work without any cloud connection.
-export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? 'https://www.opentypeless.com'
+export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? 'https://vaani.thoshan.workers.dev'
 
 export const FREE_PLAN = {
   sttMinutes: 15,
@@ -120,7 +120,6 @@ export const STT_PROVIDERS: { value: string; labelKey: string }[] = [
   { value: 'siliconflow', labelKey: 'providers.stt.siliconflow' },
   { value: APPLE_SPEECH_PROVIDER, labelKey: 'providers.stt.appleSpeech' },
   { value: CUSTOM_WHISPER_PROVIDER, labelKey: 'providers.stt.customWhisper' },
-  { value: 'cloud', labelKey: 'providers.stt.cloud' },
 ] as const
 
 export const VOLCENGINE_STT_RESOURCES = [
@@ -154,7 +153,6 @@ export const LLM_PROVIDERS: { value: string; labelKey: string }[] = [
   { value: 'claude', labelKey: 'providers.llm.claude' },
   { value: 'ollama', labelKey: 'providers.llm.ollama' },
   { value: 'openrouter', labelKey: 'providers.llm.openrouter' },
-  { value: 'cloud', labelKey: 'providers.llm.cloud' },
 ] as const
 
 export const ONBOARDING_LLM_PROVIDERS = LLM_PROVIDERS.filter(

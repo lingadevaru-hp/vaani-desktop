@@ -219,8 +219,8 @@ describe('CheckUpdateDialog', () => {
   it('links to the localized download page when the signature fails', async () => {
     mockCheck.mockRejectedValueOnce(new Error('signature verification failed'))
     render(<CheckUpdateDialog onClose={() => {}} />)
-    fireEvent.click(await screen.findByText('https://www.opentypeless.com/zh/download'))
-    expect(mockOpenUrl).toHaveBeenCalledWith('https://www.opentypeless.com/zh/download')
+    fireEvent.click(await screen.findByText('https://vaani.thoshan.workers.dev/zh/download'))
+    expect(mockOpenUrl).toHaveBeenCalledWith('https://vaani.thoshan.workers.dev/zh/download')
   })
 
   it('closes on Escape without stopping the download', async () => {
@@ -237,7 +237,7 @@ describe('AboutPane', () => {
     render(<AboutPane />)
     expect(await screen.findByText('v1.1.64')).toBeInTheDocument()
     fireEvent.click(screen.getByText('settings.aboutPage.terms'))
-    expect(mockOpenUrl).toHaveBeenCalledWith('https://www.opentypeless.com/zh/terms')
+    expect(mockOpenUrl).toHaveBeenCalledWith('https://vaani.thoshan.workers.dev/zh/terms')
   })
 
   it('opens the update dialog from the button', async () => {

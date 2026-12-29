@@ -14478,7 +14478,7 @@ mod tests {
 
     fn temp_history_store(name: &str) -> HistoryStore {
         let path = std::env::temp_dir().join(format!(
-            "opentypeless-history-test-{}-{}.sqlite",
+            "vaani-history-test-{}-{}.sqlite",
             name,
             std::time::SystemTime::now()
                 .duration_since(std::time::UNIX_EPOCH)
@@ -14490,7 +14490,7 @@ mod tests {
 
     fn temp_dictionary_store(name: &str) -> DictionaryStore {
         let path = std::env::temp_dir().join(format!(
-            "opentypeless-dictionary-test-{}-{}.sqlite",
+            "vaani-dictionary-test-{}-{}.sqlite",
             name,
             std::time::SystemTime::now()
                 .duration_since(std::time::UNIX_EPOCH)
@@ -14502,7 +14502,7 @@ mod tests {
 
     fn temp_backup_stores(name: &str) -> (HistoryStore, DictionaryStore) {
         let path = std::env::temp_dir().join(format!(
-            "opentypeless-backup-test-{}-{}.sqlite",
+            "vaani-backup-test-{}-{}.sqlite",
             name,
             std::time::SystemTime::now()
                 .duration_since(std::time::UNIX_EPOCH)
@@ -15055,7 +15055,7 @@ mod tests {
     #[test]
     fn saved_citation_supports_survive_database_reopening_and_reject_corruption() {
         let path = std::env::temp_dir().join(format!(
-            "opentypeless-support-reopen-{}.sqlite",
+            "vaani-support-reopen-{}.sqlite",
             uuid::Uuid::new_v4()
         ));
         let url = "https://example.invalid/source";
@@ -15287,7 +15287,7 @@ mod tests {
     #[tokio::test]
     async fn history_citations_are_invalidated_by_content_changes_not_metadata_updates() {
         let path = std::env::temp_dir().join(format!(
-            "opentypeless-citation-invalidation-{}.sqlite",
+            "vaani-citation-invalidation-{}.sqlite",
             uuid::Uuid::new_v4()
         ));
         let store = HistoryStore::new(path.clone()).unwrap();
@@ -15361,7 +15361,7 @@ mod tests {
     #[tokio::test]
     async fn history_citations_reopen_and_delete_with_their_owned_answer() {
         let path = std::env::temp_dir().join(format!(
-            "opentypeless-citations-{}.sqlite",
+            "vaani-citations-{}.sqlite",
             uuid::Uuid::new_v4()
         ));
         let id = {
@@ -15405,7 +15405,7 @@ mod tests {
     #[tokio::test]
     async fn shared_database_reopen_preserves_history_audio_dictionary_and_corrections() {
         let path = std::env::temp_dir().join(format!(
-            "opentypeless-shared-reopen-{}.sqlite",
+            "vaani-shared-reopen-{}.sqlite",
             uuid::Uuid::new_v4()
         ));
         let audio =
@@ -15471,7 +15471,7 @@ mod tests {
     #[tokio::test]
     async fn failed_dictionary_import_preserves_shared_database_after_reopen() {
         let path = std::env::temp_dir().join(format!(
-            "opentypeless-import-reopen-{}.sqlite",
+            "vaani-import-reopen-{}.sqlite",
             uuid::Uuid::new_v4()
         ));
         let audio =
@@ -15698,7 +15698,7 @@ mod tests {
                     },
                     DictionaryEntry {
                         id: 21,
-                        word: " opentypeless ".to_string(),
+                        word: " vaani ".to_string(),
                         pronunciation: Some("duplicate".to_string()),
                         auto: false,
                     },
@@ -15861,7 +15861,7 @@ mod tests {
     #[tokio::test]
     async fn history_store_migrates_legacy_history_table_scene_columns() {
         let path = std::env::temp_dir().join(format!(
-            "opentypeless-history-test-legacy-scene-{}.sqlite",
+            "vaani-history-test-legacy-scene-{}.sqlite",
             std::time::SystemTime::now()
                 .duration_since(std::time::UNIX_EPOCH)
                 .unwrap()
@@ -15904,7 +15904,7 @@ mod tests {
     #[tokio::test]
     async fn history_context_migration_clears_raw_app_identity_and_uses_safe_profiles() {
         let path = std::env::temp_dir().join(format!(
-            "opentypeless-history-test-legacy-context-{}.sqlite",
+            "vaani-history-test-legacy-context-{}.sqlite",
             std::time::SystemTime::now()
                 .duration_since(std::time::UNIX_EPOCH)
                 .unwrap()
@@ -16015,7 +16015,7 @@ mod tests {
     async fn dictionary_store_updates_entries_and_rejects_normalized_duplicates() {
         let store = temp_dictionary_store("updates");
         store.add("Token", None).await.unwrap();
-        store.add("TalkMore", Some("talk more")).await.unwrap();
+        store.add("Vaani", Some("talk more")).await.unwrap();
         let entries = store.list().await.unwrap();
 
         store
@@ -16035,7 +16035,7 @@ mod tests {
     #[tokio::test]
     async fn dictionary_store_migrates_legacy_rows_as_manual_and_tracks_auto_words() {
         let path = std::env::temp_dir().join(format!(
-            "opentypeless-dictionary-legacy-{}.sqlite",
+            "vaani-dictionary-legacy-{}.sqlite",
             std::time::SystemTime::now()
                 .duration_since(std::time::UNIX_EPOCH)
                 .unwrap()
@@ -16137,7 +16137,7 @@ mod tests {
     async fn dictionary_store_updates_correction_pair_and_enabled_state() {
         let store = temp_dictionary_store("correction-updates");
         store.add_correction("token", "Token").await.unwrap();
-        store.add_correction("talk more", "TalkMore").await.unwrap();
+        store.add_correction("talk more", "Vaani").await.unwrap();
         let rules = store.correction_rules().await.unwrap();
 
         store
@@ -16145,7 +16145,7 @@ mod tests {
             .await
             .unwrap();
         assert!(store
-            .update_correction(rules[0].id, "ＴＡＬＫ ＭＯＲＥ", "talkmore", true)
+            .update_correction(rules[0].id, "ＴＡＬＫ ＭＯＲＥ", "vaani", true)
             .await
             .is_err());
 
@@ -16442,7 +16442,7 @@ mod tests {
         let worker = std::thread::spawn(move || {
             started_tx.send(()).unwrap();
             let result = tauri::async_runtime::block_on(
-                store.add_correction("ＯＰＥＮ ＴＹＰＥ ＬＥＳＳ", "opentypeless"),
+                store.add_correction("ＯＰＥＮ ＴＹＰＥ ＬＥＳＳ", "vaani"),
             );
             finished_tx.send(result).unwrap();
         });

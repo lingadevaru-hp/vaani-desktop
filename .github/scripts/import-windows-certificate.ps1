@@ -16,7 +16,7 @@ if (-not $hasCertificate -or -not $hasPassword) {
   Write-Error "WINDOWS_CERTIFICATE and WINDOWS_CERTIFICATE_PASSWORD must be configured together."
 }
 
-$certificateDir = Join-Path $env:RUNNER_TEMP "opentypeless-windows-certificate"
+$certificateDir = Join-Path $env:RUNNER_TEMP "vaani-windows-certificate"
 New-Item -ItemType Directory -Force -Path $certificateDir | Out-Null
 
 $pfxPath = Join-Path $certificateDir "certificate.pfx"

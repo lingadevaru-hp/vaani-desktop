@@ -3280,7 +3280,7 @@ mod tests {
     #[test]
     fn saved_answer_ipc_reads_sources_only_for_the_matching_history_record() {
         let path = std::env::temp_dir().join(format!(
-            "opentypeless-saved-source-ipc-{}.sqlite",
+            "vaani-saved-source-ipc-{}.sqlite",
             uuid::Uuid::new_v4()
         ));
         let history = storage::HistoryStore::new(path.clone()).unwrap();
@@ -3361,7 +3361,7 @@ mod tests {
     #[tokio::test(flavor = "current_thread")]
     async fn late_saved_answer_does_not_replace_a_newer_opened_answer() {
         let path = std::env::temp_dir().join(format!(
-            "opentypeless-saved-answer-order-{}.sqlite",
+            "vaani-saved-answer-order-{}.sqlite",
             uuid::Uuid::new_v4()
         ));
         let app = tauri::test::mock_builder()
@@ -3421,7 +3421,7 @@ mod tests {
     #[tokio::test(flavor = "current_thread")]
     async fn saved_answer_navigation_during_database_wait_prevents_publication() {
         let path = std::env::temp_dir().join(format!(
-            "opentypeless-saved-answer-navigation-{}.sqlite",
+            "vaani-saved-answer-navigation-{}.sqlite",
             uuid::Uuid::new_v4()
         ));
         let state = AskDictationState::default();
@@ -3480,7 +3480,7 @@ mod tests {
     #[tokio::test(flavor = "current_thread")]
     async fn saved_answer_database_wait_leaves_async_release_responsive() {
         let path = std::env::temp_dir().join(format!(
-            "opentypeless-saved-answer-lock-{}.sqlite",
+            "vaani-saved-answer-lock-{}.sqlite",
             uuid::Uuid::new_v4()
         ));
         let app = tauri::test::mock_builder()

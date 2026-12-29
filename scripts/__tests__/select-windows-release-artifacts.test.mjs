@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url'
 import { selectWindowsReleaseArtifacts } from '../select-windows-release-artifacts.mjs'
 
 function fixture() {
-  const directory = mkdtempSync(join(tmpdir(), 'opentypeless-installers-'))
+  const directory = mkdtempSync(join(tmpdir(), 'vaani-installers-'))
   writeFileSync(join(directory, 'Vaani_1.1.64_x64_en-US.msi'), 'synthetic MSI')
   writeFileSync(join(directory, 'Vaani_1.1.64_x64-setup.exe'), 'synthetic NSIS')
   return directory

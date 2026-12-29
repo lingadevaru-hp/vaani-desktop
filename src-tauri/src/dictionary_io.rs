@@ -8,7 +8,7 @@ use std::fmt;
 
 pub const MAX_IMPORT_BYTES: usize = 5 * 1024 * 1024;
 pub const MAX_IMPORT_ROWS: usize = 10_000;
-const CSV_MARKER: &str = "# opentypeless_dictionary";
+const CSV_MARKER: &str = "# vaani_dictionary";
 const CSV_HEADER: [&str; 6] = [
     "type",
     "word",
@@ -250,7 +250,7 @@ fn parse_json(text: &str) -> Result<ParsedDictionaryImport, DictionaryImportErro
         .as_object()
         .ok_or(DictionaryImportError::InvalidStructure)?;
     if let Some(format) = object.get("format") {
-        if format.as_str() != Some("opentypeless_dictionary")
+        if format.as_str() != Some("vaani_dictionary")
             || object.get("version").and_then(serde_json::Value::as_u64) != Some(1)
         {
             return Err(DictionaryImportError::InvalidStructure);
@@ -645,7 +645,7 @@ pub fn export_dictionary_json(
         })
         .collect::<Vec<_>>();
     serde_json::to_string_pretty(&serde_json::json!({
-        "format": "opentypeless_dictionary",
+        "format": "vaani_dictionary",
         "version": 1,
         "dictionary": dictionary,
         "correctionRules": corrections,
@@ -720,7 +720,7 @@ mod tests {
             .unwrap()
             .as_nanos();
         let path = std::env::temp_dir().join(format!(
-            "opentypeless-dictionary-io-{name}-{}-{nonce}.sqlite",
+            "vaani-dictionary-io-{name}-{}-{nonce}.sqlite",
             std::process::id()
         ));
         DictionaryStore::new(path).unwrap()
@@ -801,7 +801,7 @@ mod tests {
             Err(DictionaryImportError::InvalidStructure)
         );
         assert_eq!(
-            parse_dictionary_import(b"# opentypeless_dictionary,1\nword\n", ImportFormat::Csv),
+            parse_dictionary_import(b"# vaani_dictionary,1\nword\n", ImportFormat::Csv),
             Err(DictionaryImportError::InvalidStructure)
         );
     }
@@ -821,12 +821,12 @@ mod tests {
     #[test]
     fn json_parser_accepts_standalone_and_backup_subset_shapes() {
         let standalone = br#"{
-            "format":"opentypeless_dictionary",
+            "format":"vaani_dictionary",
             "version":1,
             "dictionary":[{"word":"Vaani","pronunciation":"open typeless"}],
             "correctionRules":[{"pattern":"open type less","replacement":"Vaani","enabled":false}]
         }"#;
-        let backup = br#"{"dictionary":[{"id":7,"word":"TalkMore","pronunciation":null}]}"#;
+        let backup = br#"{"dictionary":[{"id":7,"word":"Vaani","pronunciation":null}]}"#;
 
         let parsed = parse_dictionary_import(standalone, ImportFormat::Json).unwrap();
         assert_eq!(parsed.rows.len(), 2);
@@ -839,7 +839,7 @@ mod tests {
         assert_eq!(parsed.rows.len(), 1);
         assert!(matches!(
             &parsed.rows[0],
-            ParsedDictionaryRow::Dictionary { word, .. } if word == "TalkMore"
+            ParsedDictionaryRow::Dictionary { word, .. } if word == "Vaani"
         ));
     }
 
@@ -886,7 +886,7 @@ mod tests {
         }];
 
         let exported = export_dictionary_csv(&dictionary, &corrections).unwrap();
-        assert!(exported.starts_with("# opentypeless_dictionary,2"));
+        assert!(exported.starts_with("# vaani_dictionary,2"));
         assert!(exported.contains("'  =HYPERLINK"));
         assert!(exported.contains("'+cmd"));
         assert!(exported.contains("'-danger"));
@@ -907,7 +907,7 @@ dictionary,'=literal,,,,true\n";
             ParsedDictionaryRow::Dictionary { word, .. } if word == "'=literal"
         ));
 
-        let legacy = b"# opentypeless_dictionary,1\n\
+        let legacy = b"# vaani_dictionary,1\n\
 type,word,pronunciation,wrong_phrase,corrected_phrase,enabled\n\
 dictionary,'=legacy,,,,true\n";
         let parsed = parse_dictionary_import(legacy, ImportFormat::Csv).unwrap();
@@ -936,7 +936,7 @@ dictionary,'=legacy,,,,true\n";
         .unwrap();
         let value: serde_json::Value = serde_json::from_str(&exported).unwrap();
 
-        assert_eq!(value["format"], "opentypeless_dictionary");
+        assert_eq!(value["format"], "vaani_dictionary");
         assert_eq!(value["version"], 1);
         assert!(value.get("dictionary").is_some());
         assert!(value.get("correctionRules").is_some());
@@ -960,12 +960,12 @@ dictionary,'=legacy,,,,true\n";
                     pronunciation: None,
                 },
                 ParsedDictionaryRow::Dictionary {
-                    word: "TalkMore".to_string(),
+                    word: "Vaani".to_string(),
                     pronunciation: None,
                 },
                 ParsedDictionaryRow::Correction {
                     pattern: " OPEN TYPE LESS ".to_string(),
-                    replacement: "opentypeless".to_string(),
+                    replacement: "vaani".to_string(),
                     enabled: true,
                 },
             ],
@@ -976,11 +976,11 @@ dictionary,'=legacy,,,,true\n";
         let preview = preview_dictionary_import(&store, &parsed).await.unwrap();
         assert_eq!(preview.accepted, 1);
         assert_eq!(preview.skipped_duplicates, 2);
-        assert_eq!(preview.accepted_words, ["TalkMore"]);
+        assert_eq!(preview.accepted_words, ["Vaani"]);
 
         let report = commit_dictionary_import(&store, parsed).await.unwrap();
         assert_eq!(report.accepted, 1);
-        assert_eq!(report.accepted_words, ["TalkMore"]);
+        assert_eq!(report.accepted_words, ["Vaani"]);
         assert_eq!(report.skipped_duplicates, 2);
         assert_eq!(store.list().await.unwrap().len(), 2);
         assert_eq!(store.correction_rules().await.unwrap().len(), 1);

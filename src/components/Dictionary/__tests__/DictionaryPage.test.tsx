@@ -144,14 +144,14 @@ describe('DictionaryPage', () => {
     )
     expect(screen.getByRole('dialog', { name: 'Add to dictionary' })).toBeInTheDocument()
 
-    fireEvent.change(input, { target: { value: ' TalkMore ' } })
+    fireEvent.change(input, { target: { value: ' Vaani ' } })
     fireEvent.change(within(dialog).getByPlaceholderText('Pronunciation (optional)'), {
       target: { value: 'talk more' },
     })
     fireEvent.keyDown(input, { key: 'Enter' })
     await waitFor(() => {
-      expect(tauri.addDictionaryEntry).toHaveBeenLastCalledWith('TalkMore', 'talk more')
-      expect(toast.success).toHaveBeenCalledWith('“TalkMore” added')
+      expect(tauri.addDictionaryEntry).toHaveBeenLastCalledWith('Vaani', 'talk more')
+      expect(toast.success).toHaveBeenCalledWith('“Vaani” added')
     })
     expect(screen.queryByRole('dialog')).toBeNull()
   })

@@ -232,7 +232,7 @@ mod platform {
 
         let wav = crate::stt::whisper_compat::WhisperCompatProvider::build_wav(pcm, sample_rate);
         let path = std::env::temp_dir().join(format!(
-            "opentypeless-apple-speech-{}-{}.wav",
+            "vaani-apple-speech-{}-{}.wav",
             std::process::id(),
             unique_suffix()
         ));

@@ -622,7 +622,7 @@ mod tests {
             correction_rules: dictionary.correction_rules().await.unwrap(),
         };
         let actual = serde_json::to_value(response).unwrap();
-        if let Some(output) = std::env::var_os("OPENTYPELESS_RESTORE_FIXTURE_OUTPUT") {
+        if let Some(output) = std::env::var_os("VAANI_RESTORE_FIXTURE_OUTPUT") {
             use std::io::Write;
             let mut file = std::fs::OpenOptions::new()
                 .write(true)

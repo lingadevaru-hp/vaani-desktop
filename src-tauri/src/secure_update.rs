@@ -623,7 +623,7 @@ mod tests {
         use std::time::{Duration, Instant};
 
         let directory =
-            std::env::temp_dir().join(format!("opentypeless-update-tls-{}", uuid::Uuid::new_v4()));
+            std::env::temp_dir().join(format!("vaani-update-tls-{}", uuid::Uuid::new_v4()));
         std::fs::create_dir(&directory).unwrap();
         {
             use std::os::unix::fs::PermissionsExt;

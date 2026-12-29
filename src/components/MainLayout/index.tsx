@@ -17,8 +17,6 @@ import { APP_REPO_URL } from '../../lib/constants'
 import { AccessibilityBanner } from './AccessibilityBanner'
 import { CloudServiceBanner } from './CloudServiceBanner'
 import { BrandMark } from './BrandMark'
-import { UsageCard } from './UsageCard'
-import { enterUpgrade } from '../../lib/experience'
 
 const NAV_ITEMS: { id: Page; labelKey: string; icon: typeof Home }[] = [
   { id: 'home', labelKey: 'nav.home', icon: Home },
@@ -98,13 +96,7 @@ export function MainLayout({ children, onPreviewAction, previewPage }: Props) {
           </nav>
 
           <div className="mt-auto space-y-3 pb-3">
-            <UsageCard
-              track={!onPreviewAction}
-              onUpgrade={(journey) => {
-                if (onPreviewAction) onPreviewAction(t('nav.upgrade'))
-                else window.location.hash = enterUpgrade('sidebar_usage', journey)
-              }}
-            />
+
             <div className="flex items-center border-t border-border-thin pt-3">
               <IconButton
                 label={t('nav.account')}

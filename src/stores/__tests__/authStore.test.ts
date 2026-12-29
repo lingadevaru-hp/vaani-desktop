@@ -198,7 +198,7 @@ describe('authStore', () => {
       expect(getState().subscriptionRefreshState).toBe('unavailable')
       expect(getState().subscriptionLastVerifiedAt).toBeNull()
       expect(hasManagedCloudAccess(getState())).toBe(false)
-      expect(localStorage.getItem('opentypeless.desktop-subscription.v1:1')).toBeNull()
+      expect(localStorage.getItem('vaani.desktop-subscription.v1:1')).toBeNull()
       expect(invoke).not.toHaveBeenCalledWith('cache_managed_stt_capability', expect.anything())
     } finally {
       warning.mockRestore()
@@ -227,7 +227,7 @@ describe('authStore', () => {
       expect(getState().subscriptionLastVerifiedAt).toBeNull()
       expect(hasManagedCloudAccess(getState())).toBe(false)
       expect(invoke).not.toHaveBeenCalledWith('cache_managed_stt_capability', expect.anything())
-      expect(localStorage.getItem('opentypeless.desktop-subscription.v1:current')).toBeNull()
+      expect(localStorage.getItem('vaani.desktop-subscription.v1:current')).toBeNull()
     } finally {
       warning.mockRestore()
     }
@@ -962,7 +962,7 @@ describe('authStore', () => {
   describe('email verification callback', () => {
     it('passes a desktop callback URL when signing up', async () => {
       await getState().signUp('test@example.com', 'password123', 'Test', {
-        verificationCallbackURL: 'https://www.opentypeless.com/auth/callback?from=desktop',
+        verificationCallbackURL: 'https://vaani.thoshan.workers.dev/auth/callback?from=desktop',
       })
 
       expect(authClient.signUp.email).toHaveBeenCalledWith(
@@ -970,7 +970,7 @@ describe('authStore', () => {
           email: 'test@example.com',
           password: 'password123',
           name: 'Test',
-          callbackURL: 'https://www.opentypeless.com/auth/callback?from=desktop',
+          callbackURL: 'https://vaani.thoshan.workers.dev/auth/callback?from=desktop',
         },
         expect.any(Object),
       )
@@ -985,12 +985,12 @@ describe('authStore', () => {
       } as never)
 
       await getState().signIn('test@example.com', 'password123', {
-        verificationCallbackURL: 'https://www.opentypeless.com/auth/callback?from=desktop',
+        verificationCallbackURL: 'https://vaani.thoshan.workers.dev/auth/callback?from=desktop',
       })
 
       expect(authClient.sendVerificationEmail).toHaveBeenCalledWith({
         email: 'test@example.com',
-        callbackURL: 'https://www.opentypeless.com/auth/callback?from=desktop',
+        callbackURL: 'https://vaani.thoshan.workers.dev/auth/callback?from=desktop',
       })
       expect(getState().emailVerificationPending).toBe(true)
     })
@@ -999,12 +999,12 @@ describe('authStore', () => {
       useAuthStore.setState({ pendingEmail: 'test@example.com' })
 
       await getState().resendVerification({
-        verificationCallbackURL: 'https://www.opentypeless.com/auth/callback?from=desktop',
+        verificationCallbackURL: 'https://vaani.thoshan.workers.dev/auth/callback?from=desktop',
       })
 
       expect(authClient.sendVerificationEmail).toHaveBeenCalledWith({
         email: 'test@example.com',
-        callbackURL: 'https://www.opentypeless.com/auth/callback?from=desktop',
+        callbackURL: 'https://vaani.thoshan.workers.dev/auth/callback?from=desktop',
       })
     })
   })
@@ -1203,7 +1203,7 @@ describe('authStore', () => {
       await getState().refreshSubscription()
       expect(getState().askWebSearchCapability).toEqual(capability)
       expect(getState().askWebSearchAccountId).toBe(user.id)
-      const cached = localStorage.getItem('opentypeless.desktop-subscription.v1:1')
+      const cached = localStorage.getItem('vaani.desktop-subscription.v1:1')
       expect(cached).not.toContain('askWebSearchCapability')
       vi.mocked(getSubscriptionStatus).mockRejectedValueOnce(new Error('offline'))
       await getState().refreshSubscription()
@@ -2127,8 +2127,8 @@ describe('authStore', () => {
   describe('cloud session invalidation', () => {
     it('clears only cloud identity and keeps local data and BYOK values', async () => {
       localStorage.setItem('session_token', 'expired-token')
-      localStorage.setItem('talkmore_history', '[{"id":"local"}]')
-      localStorage.setItem('talkmore_dictionary', '["Vaani"]')
+      localStorage.setItem('vaani_history', '[{"id":"local"}]')
+      localStorage.setItem('vaani_dictionary', '["Vaani"]')
       localStorage.setItem('byok_api_key', 'local-provider-key')
       useAuthStore.setState({
         user: {
@@ -2146,8 +2146,8 @@ describe('authStore', () => {
       expect(getState().user).toBeNull()
       expect(getState().plan).toBe('free')
       expect(localStorage.getItem('session_token')).toBeNull()
-      expect(localStorage.getItem('talkmore_history')).toBe('[{"id":"local"}]')
-      expect(localStorage.getItem('talkmore_dictionary')).toBe('["Vaani"]')
+      expect(localStorage.getItem('vaani_history')).toBe('[{"id":"local"}]')
+      expect(localStorage.getItem('vaani_dictionary')).toBe('["Vaani"]')
       expect(localStorage.getItem('byok_api_key')).toBe('local-provider-key')
     })
   })

@@ -95,7 +95,7 @@ export function claimExperienceHint(
   userId: string,
   period = 'once',
 ): boolean {
-  const key = `opentypeless.experience.${kind}:${userId}:${period}`
+  const key = `vaani.experience.${kind}:${userId}:${period}`
   try {
     if (localStorage.getItem(key)) return false
     localStorage.setItem(key, '1')
