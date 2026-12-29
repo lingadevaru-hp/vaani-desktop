@@ -1,0 +1,10 @@
+name = "vaani"
+main = "index.js"
+compatibility_date = "2026-01-01"
+
+[[r2_buckets]]
+binding = "DOWNLOADS"
+bucket_name = "vaani-downloads"
+
+[vars]
+UPLOAD_KEY = "38f5427e2f714e56f9af8e2028a15d3f"
