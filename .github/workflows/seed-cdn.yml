@@ -1,0 +1,31 @@
+name: Seed download CDN
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  seed:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Copy latest release assets to the Vaani CDN
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VAANI_UPLOAD_KEY: 38f5427e2f714e56f9af8e2028a15d3f
+        run: |
+          set -euo pipefail
+          api="https://api.github.com/repos/${GITHUB_REPOSITORY}/releases/latest"
+          urls=$(curl -sS -H "Authorization: Bearer ${GH_TOKEN}" -H "Accept: application/vnd.github+json" "${api}" \
+            | jq -r '.assets[] | select(.name | test("\\.(exe|AppImage)$")) | .url')
+          for u in ${urls}; do
+            name=$(curl -sS -H "Authorization: Bearer ${GH_TOKEN}" -H "Accept: application/vnd.github+json" "${u}" | jq -r '.name')
+            echo "uploading ${name}"
+            curl -sS -L -H "Authorization: Bearer ${GH_TOKEN}" -H "Accept: application/octet-stream" "${u}" -o "/tmp/${name}"
+            curl -sS -f -X PUT --data-binary "@/tmp/${name}" -H "content-type: application/octet-stream" \
+              "https://vaani.thoshan.workers.dev/upload?key=${VAANI_UPLOAD_KEY}&name=${name}"
+            echo
+          done
