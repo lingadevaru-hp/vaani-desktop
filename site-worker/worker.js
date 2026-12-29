@@ -35,7 +35,42 @@ async function handleUpload(request, env, url) {
   await env.DOWNLOADS.put("manifest.json", JSON.stringify(manifest), {
     httpMetadata: { contentType: "application/json" },
   });
-  return json({ ok: true, kind, name, size });
+
+  // Keep the bucket clean: once a new build of a kind is in, drop the older ones.
+  const removed = [];
+  if (kind) {
+    try {
+      const keep = new Set([name, name + ".sig"]);
+      const list = await env.DOWNLOADS.list({ prefix: "files/", limit: 200 });
+      for (const obj of list.objects || []) {
+        const f = obj.key.slice("files/".length);
+        const sameKind = kind === "windows" ? /\.exe(\.sig)?$/i.test(f) : /\.AppImage(\.sig)?$/i.test(f);
+        if (sameKind && !keep.has(f)) {
+          await env.DOWNLOADS.delete(obj.key);
+          removed.push(f);
+        }
+      }
+    } catch (e) { /* cleanup is best effort */ }
+  }
+  return json({ ok: true, kind, name, size, removed });
+}
+
+async function handleCleanup(env, url) {
+  const key = url.searchParams.get("key") || "";
+  const expected = (env && env.UPLOAD_KEY) || UPLOAD_KEY;
+  if (!expected || key !== expected) return new Response("forbidden", { status: 403 });
+  const m = await readManifest(env);
+  const keep = new Set();
+  for (const k of ["windows", "linux"]) {
+    if (m[k] && m[k].name) { keep.add(m[k].name); keep.add(m[k].name + ".sig"); }
+  }
+  const list = await env.DOWNLOADS.list({ prefix: "files/", limit: 200 });
+  const removed = [];
+  for (const obj of list.objects || []) {
+    const f = obj.key.slice("files/".length);
+    if (!keep.has(f)) { await env.DOWNLOADS.delete(obj.key); removed.push(f); }
+  }
+  return json({ ok: true, kept: [...keep], removed });
 }
 
 async function downloadsJson(env) {
@@ -129,6 +164,7 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname === "/upload" && request.method === "PUT") return handleUpload(request, env, url);
+    if (url.pathname === "/cleanup") return handleCleanup(env, url);
     if (url.pathname === "/sync") return handleSync(env, url);
     if (url.pathname.startsWith("/v1/")) {
       const headers = new Headers(request.headers);
