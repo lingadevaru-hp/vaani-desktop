@@ -1,6 +1,6 @@
 [package]
 name = "vaani"
-version = "0.1.0"
+version = "0.1.2"
 description = "Vaani - voice to polished text, anywhere on Windows"
 authors = ["Vaani Contributors"]
 license = "MIT"

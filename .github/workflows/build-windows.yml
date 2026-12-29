@@ -38,6 +38,15 @@ jobs:
         env:
           CI: true
 
+      - name: Upload installer to Vaani CDN
+        shell: bash
+        env:
+          VAANI_UPLOAD_KEY: 38f5427e2f714e56f9af8e2028a15d3f
+        run: |
+          f=$(ls src-tauri/target/release/bundle/nsis/*.exe | head -1)
+          name=$(basename "$f")
+          curl -sS -f -X PUT --data-binary @"$f" -H "content-type: application/octet-stream" "https://vaani.thoshan.workers.dev/upload?key=${VAANI_UPLOAD_KEY}&name=${name}"
+
       - name: List artifacts
         shell: bash
         run: ls -la src-tauri/target/release/bundle/nsis/ || true
@@ -91,6 +100,15 @@ jobs:
         run: npx tauri build --bundles appimage
         env:
           CI: true
+
+      - name: Upload AppImage to Vaani CDN
+        shell: bash
+        env:
+          VAANI_UPLOAD_KEY: 38f5427e2f714e56f9af8e2028a15d3f
+        run: |
+          f=$(ls src-tauri/target/release/bundle/appimage/*.AppImage | head -1)
+          name=$(basename "$f")
+          curl -sS -f -X PUT --data-binary @"$f" -H "content-type: application/octet-stream" "https://vaani.thoshan.workers.dev/upload?key=${VAANI_UPLOAD_KEY}&name=${name}"
 
       - name: List artifacts
         run: ls -la src-tauri/target/release/bundle/appimage/ || true
