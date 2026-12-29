@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fcfcff">
+  <meta name="description" content="Meet Vaani, voice typing for Windows. Speak in English, Kannada, Hindi or Hinglish and put polished text right at your cursor.">
+  <title>Vaani — Voice typing for Windows</title>
+  <link rel="icon" href="./vaani.svg">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./launch.js" defer></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="windows" viewBox="0 0 20 20"><path fill="currentColor" d="M1 1h8.3v8.3H1zm9.7 0H19v8.3h-8.3zM1 10.7h8.3V19H1zm9.7 0H19V19h-8.3z"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4.6c0-1.4 1.4-2.1 2.6-1.4l12 7.4c1 .6 1 2.2 0 2.8l-12 7.4C7.4 21.5 6 20.8 6 19.4Z"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path fill="currentColor" d="M5 4a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1zm9 0a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="mic" viewBox="0 0 24 24"><g stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="2" width="6" height="13" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4m-3 0h6"/></g></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" d="M5 5l14 14M19 5 5 19"/></symbol>
+  </svg>
+  <header>
+    <div class="nav">
+      <a class="brand" href="#overview"><img src="./vaani.svg" alt="" width="40" height="40">Vaani</a>
+      <nav id="links" aria-label="Main">
+        <a href="#overview" aria-current="location">Overview</a>
+        <a href="#how">How it works</a>
+        <a href="#languages">Languages</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="button black small" href="https://vaani.lingadevaru.net/en/download">Get Vaani</a>
+      <button class="menu" aria-expanded="false" aria-controls="links" aria-label="Menu"><i></i><i></i></button>
+    </div>
+  </header>
+  <main>
+    <section id="overview">
+      <div class="intro">
+        <h1>Speak naturally.<br><em>Write beautifully.</em></h1>
+        <p>Vaani turns your voice into polished text, right where<br class="wide"> you type. In any Windows app.</p>
+        <div class="actions">
+          <a class="button black" href="https://vaani.lingadevaru.net/en/download"><svg><use href="#windows"/></svg>Download for Windows</a>
+          <button class="button light" data-demo><svg><use href="#play"/></svg>Watch demo</button>
+        </div>
+      </div>
+      <div class="sound">
+        <canvas aria-hidden="true"></canvas>
+        <button class="capsule" data-demo aria-label="Play the Vaani voice typing demo">
+          <svg><use href="#mic"/></svg><span class="meter" aria-hidden="true"></span><span class="key">Right Alt</span>
+        </button>
+      </div>
+      <div class="under">
+        <a href="#how" class="explore"><span></span>Scroll to explore</a>
+        <button id="motion" class="circle" aria-label="Pause animation"><svg><use href="#pause"/></svg></button>
+      </div>
+    </section>
+    <section id="how">
+      <div class="walk wrap">
+        <div class="sequence">
+          <p class="label">How it works</p>
+          <h2>From thought <br>to text.</h2>
+          <div class="steps" role="group" aria-label="Dictation steps">
+            <button aria-pressed="true">Hold Right Alt<span>Place your cursor in a message or document, then hold the key to start.</span></button>
+            <button aria-pressed="false">Speak freely<span>Say it your way. Pauses, ums and changes of mind are fine.</span></button>
+            <button aria-pressed="false">Release to write<span>Vaani cleans up your words and pastes them at the cursor. Review before sending.</span></button>
+          </div>
+        </div>
+        <div class="scene" data-stage="0">
+          <div class="mail">
+            <div class="mailbar">New message<span aria-hidden="true">−　 ×</span></div>
+            <div class="address">To<span>Priya</span></div>
+            <div class="address">Subject<span>Design review</span></div>
+            <div class="message"><span></span><i></i></div>
+          </div>
+          <div class="heard"><svg><use href="#mic"/></svg><span></span></div>
+        </div>
+      </div>
+    </section>
+    <section id="languages" class="wrap">
+      <p class="label">Languages</p>
+      <h2>Say it your way.</h2>
+      <p>See how a spoken thought becomes a message in your language.</p>
+      <div class="tabs" role="group" aria-label="Example language">
+        <button aria-pressed="true">English</button><button aria-pressed="false">Kannada</button><button aria-pressed="false">Hindi</button><button aria-pressed="false">Hinglish</button>
+      </div>
+      <div class="examples" aria-live="polite" aria-atomic="true">
+        <div><h3>You say</h3><p>Um hey can we meet at five today actually make that six</p></div>
+        <div><h3>Vaani writes</h3><p>Hey, can we meet at 6 today?</p></div>
+      </div>
+    </section>
+    <section id="faq" class="wrap">
+      <h2>Questions?</h2>
+      <div>
+        <details><summary>Where can I use Vaani?</summary><p>Use Vaani on Windows 10 or 11. Put your cursor in a text field in an app like WhatsApp, Gmail, Slack or Notepad. Vaani inserts text there so you can keep working in the same window.</p></details>
+        <details><summary>Can I change the shortcut?</summary><p>Yes. On Windows, the default is to hold Right Alt while you speak. You can change the shortcut and switch between hold and toggle modes in Settings.</p></details>
+        <details><summary>Can I translate while I dictate?</summary><p>Choose a target language in Vaani, then use the translation shortcut. The Windows default is Right Alt + Right Shift.</p></details>
+        <details><summary>Do I need an API key?</summary><p>Vaani Brain is configured by default, so you can get started without your own API key. You can also choose a different provider in Settings.</p></details>
+        <details><summary>Where does my audio go?</summary><p>The default Vaani Brain service processes speech and text in the cloud and needs an internet connection. If you switch providers, processing depends on your setup. Read the <a href="https://vaani.lingadevaru.net/en/privacy">privacy policy</a> for details.</p></details>
+      </div>
+    </section>
+    <section class="end">
+      <img src="./vaani.svg" alt="" width="68" height="68">
+      <h2>Give your keyboard<br><em>a voice.</em></h2>
+      <a class="button black" href="https://vaani.lingadevaru.net/en/download"><svg><use href="#windows"/></svg>Download for Windows</a>
+      <p>Windows 10 and 11</p>
+    </section>
+  </main>
+  <footer class="wrap"><a class="brand" href="#overview"><img src="./vaani.svg" alt="" width="32" height="32">Vaani</a><a href="https://vaani.lingadevaru.net/en/privacy">Privacy</a><a href="https://vaani.lingadevaru.net/en/terms">Terms</a></footer>
+  <dialog aria-labelledby="demo-title">
+    <div class="demo-header"><h2 id="demo-title">Voice typing demo</h2><button class="circle" id="close-demo" aria-label="Close demo"><svg><use href="#close"/></svg></button></div>
+    <div id="player"></div>
+    <div class="transport">
+      <button id="toggle" class="circle" aria-label="Pause demo"><svg><use href="#pause"/></svg></button>
+      <input type="range" min="0" max="12" step=".1" value="0" aria-label="Demo playback in seconds">
+      <time>0:00 / 0:12</time>
+    </div>
+    <p class="caption">Simulated example · Your microphone stays off</p>
+  </dialog>
+</body>
+</html>
