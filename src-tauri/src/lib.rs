@@ -94,6 +94,7 @@ const HTTP_TCP_KEEPALIVE_SECS: u64 = 60;
 
 fn build_shared_http_client() -> reqwest::Client {
     reqwest::Client::builder()
+        .user_agent(concat!("Vaani/", env!("CARGO_PKG_VERSION")))
         .redirect(reqwest::redirect::Policy::custom(|attempt| {
             let Some(original) = attempt.previous().first() else {
                 return attempt.stop();
