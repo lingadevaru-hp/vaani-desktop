@@ -200,7 +200,9 @@ fn route_dictate(
             VoiceOutputPlacement::ReplaceSelection,
             grammar::exact_confidence(view),
             None,
-            grammar::translation_target(locale, view).map(str::to_string),
+            grammar::translation_target(locale, view)
+                .or_else(|| spoken_language_target(request.utterance))
+                .map(str::to_string),
             Some(locale),
             None,
         );
@@ -312,6 +314,51 @@ fn route_ask(
     }
 }
 
+/// Picks a translation target straight out of what was said, in English or an
+/// Indian language, so "translate this to Hindi" / "ಇದನ್ನು ಹಿಂದಿಗೆ ಅನುವಾದಿಸಿ"
+/// wins over the target configured in Settings.
+fn spoken_language_target(utterance: &str) -> Option<&'static str> {
+    let lower = utterance.to_lowercase();
+    const TABLE: &[(&str, &[&str])] = &[
+        ("en", &["english", "ಇಂಗ್ಲಿಷ್", "इंग्लिश", "ஆங்கிலம்", "ఇంగ్లీష్", "ഇംഗ്ലീഷ്", "ইংরেজি", "અંગ્રેજી", "ਅੰਗਰੇਜ਼ੀ"]),
+        ("hi", &["hindi", "हिंदी", "हिन्दी", "ಹಿಂದಿ", "இந்தி", "హిందీ", "ഹിന്ദി", "হিন্দি", "હિન્દી", "ਹਿੰਦੀ"]),
+        ("kn", &["kannada", "ಕನ್ನಡ", "कन्नड़", "கன்னடம்", "కన్నడ", "കന്നഡ", "কন্নড়", "કન્નડ", "ਕੰਨੜ"]),
+        ("ta", &["tamil", "தமிழ்", "तमिल", "ತಮಿಳು", "తమిళం", "തമിഴ്", "তামিল", "તમિલ", "ਤਮਿਲ"]),
+        ("te", &["telugu", "తెలుగు", "तेलुगु", "ತೆಲುಗು", "தெலுங்கு", "തെലുങ്ക്", "তেলুগু", "તેલુગુ", "ਤੇਲੁਗੂ"]),
+        ("ml", &["malayalam", "മലയാളം", "मलयालम", "ಮಲಯಾಳಂ", "மலையாளம்", "మలయాళం", "মালায়ালাম", "મલયાલમ"]),
+        ("mr", &["marathi", "मराठी", "ಮರಾಠಿ", "மராத்தி", "మరాఠీ", "മറാഠി", "মরাঠি", "મરાઠી"]),
+        ("bn", &["bengali", "বাংলা", "बंगाली", "ಬೆಂಗಾಲಿ", "பெங்காலி", "బెంగాలీ", "ബംഗാളി"]),
+        ("gu", &["gujarati", "ગુજરાતી", "गुजराती", "ಗುಜರಾತಿ", "குஜராத்தி", "గుజరాతీ"]),
+        ("pa", &["punjabi", "ਪੰਜਾਬੀ", "पंजाबी", "ಪಂಜಾಬಿ", "பஞ்சாபி", "పంజాబీ"]),
+        ("or", &["odia", "oriya", "ଓଡ଼ିଆ", "ओडिया", "ಒಡಿಯಾ", "ஒடியா"]),
+        ("as", &["assamese", "অসমীয়া", "असमिया", "ಅಸ್ಸಾಮಿ"]),
+        ("ur", &["urdu", "اردو", "उर्दू", "ಉರ್ದು"]),
+        ("ne", &["nepali", "नेपाली", "ನೇಪಾಳಿ"]),
+        ("sa", &["sanskrit", "संस्कृत", "ಸಂಸ್ಕೃತ"]),
+        ("ja", &["japanese", "日本語", "जापानी", "ಜಪಾನೀಸ್", "ஜப்பானிய"]),
+        ("ko", &["korean", "한국어", "कोरियन", "ಕೊರಿಯನ್"]),
+        ("zh", &["chinese", "中文", "汉语", "漢語", "चीनी", "ಚೈನೀಸ್"]),
+        ("fr", &["french", "français", "फ़्रेंच", "ಫ್ರೆಂಚ್"]),
+        ("de", &["german", "deutsch", "जर्मन", "ಜರ್ಮನ್"]),
+        ("es", &["spanish", "español", "स्पेनिश", "ಸ್ಪ್ಯಾನಿಷ್"]),
+        ("pt", &["portuguese", "português", "पुर्तगाली"]),
+        ("ru", &["russian", "русский", "रूसी", "ರಷ್ಯನ್"]),
+        ("ar", &["arabic", "العربية", "अरबी"]),
+        ("th", &["thai", "ไทย", "थाई"]),
+        ("vi", &["vietnamese", "tiếng việt", "वियतनामी"]),
+        ("it", &["italian", "italiano", "इतालवी"]),
+        ("nl", &["dutch", "nederlands", "डच"]),
+        ("tr", &["turkish", "türkçe", "तुर्की"]),
+        ("pl", &["polish", "polski", "पोलिश"]),
+        ("uk", &["ukrainian", "українська", "यूक्रेनी"]),
+        ("id", &["indonesian", "bahasa indonesia", "इंडोनेशियाई"]),
+        ("ms", &["malay", "bahasa melayu", "मलय"]),
+    ];
+    TABLE
+        .iter()
+        .find_map(|(code, names)| names.iter().any(|name| lower.contains(name)).then_some(*code))
+}
+
 fn route_translate_mode(request: &VoiceRouteRequest<'_>) -> VoiceIntent {
     if request.has_selected_text {
         if !request.flags.translate_selection {
@@ -329,7 +376,8 @@ fn route_translate_mode(request: &VoiceRouteRequest<'_>) -> VoiceIntent {
                 grammar::translation_target(locale, &NormalizedUtterance::new(request.utterance))
             }
             _ => None,
-        };
+        }
+        .or_else(|| spoken_language_target(request.utterance));
         return intent(
             VoiceIntentKind::TranslateSelection,
             VoiceOutputPlacement::ReplaceSelection,
@@ -340,12 +388,13 @@ fn route_translate_mode(request: &VoiceRouteRequest<'_>) -> VoiceIntent {
             None,
         );
     }
+    let spoken_target = spoken_language_target(request.utterance);
     intent(
         VoiceIntentKind::TranslateInsert,
         VoiceOutputPlacement::InsertAtCursor,
         1.0,
         None,
-        None,
+        spoken_target.map(str::to_string),
         None,
         None,
     )

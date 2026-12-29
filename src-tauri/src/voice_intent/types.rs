@@ -174,7 +174,10 @@ impl std::error::Error for VoiceIntentError {}
 
 impl VoiceIntent {
     pub fn translation_target<'target>(&'target self, configured: &'target str) -> &'target str {
-        if self.kind == VoiceIntentKind::TranslateSelection {
+        if matches!(
+            self.kind,
+            VoiceIntentKind::TranslateSelection | VoiceIntentKind::TranslateInsert
+        ) {
             if let Some(target) = self.payload.as_deref().filter(|target| {
                 matches!(
                     *target,
@@ -197,6 +200,19 @@ impl VoiceIntent {
                         | "uk"
                         | "id"
                         | "ms"
+                        | "kn"
+                        | "ta"
+                        | "te"
+                        | "ml"
+                        | "mr"
+                        | "bn"
+                        | "gu"
+                        | "pa"
+                        | "or"
+                        | "as"
+                        | "ur"
+                        | "ne"
+                        | "sa"
                 )
             }) {
                 return target;

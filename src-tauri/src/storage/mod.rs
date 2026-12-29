@@ -461,7 +461,8 @@ fn shortcut_binding_identity(binding: &ShortcutBinding) -> String {
 
 pub const SUPPORTED_TRANSLATION_LANGUAGES: &[&str] = &[
     "en", "zh", "ja", "ko", "fr", "de", "es", "pt", "ru", "ar", "hi", "th", "vi", "it", "nl", "tr",
-    "pl", "uk", "id", "ms",
+    "pl", "uk", "id", "ms", "kn", "ta", "te", "ml", "mr", "bn", "gu", "pa", "or", "as", "ur", "ne",
+    "sa",
 ];
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
