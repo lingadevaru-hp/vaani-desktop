@@ -772,6 +772,18 @@ impl AppConfig {
         }
     }
 
+    #[cfg(not(any(target_os = "macos", target_os = "windows")))]
+    fn migrate_legacy_linux_dictation_default(&mut self) {
+        let current = self.hotkey.trim().to_string();
+        if (current == "Ctrl+/" || current == "Control+/") && self.hotkey_mode == "hold" {
+            self.hotkeys.dictation = ShortcutBinding::from_hotkey(default_dictation_hotkey())
+                .unwrap_or_default();
+            self.hotkeys.dictation_bindings = vec![self.hotkeys.dictation.clone()];
+            self.hotkeys.dictation_mode = default_dictation_hotkey_mode().to_string();
+            self.sync_legacy_hotkey_fields_from_typed();
+        }
+    }
+
     fn normalize_hotkey_settings(&mut self) {
         self.hotkeys.dictation_mode =
             normalize_hotkey_mode(&self.hotkeys.dictation_mode).to_string();
@@ -977,6 +989,8 @@ impl AppConfig {
                 HotkeyConfig::from_legacy(&config.hotkey, &config.ask_hotkey, &config.hotkey_mode);
         } else {
             config.sync_legacy_hotkey_fields_from_typed();
+            #[cfg(not(any(target_os = "macos", target_os = "windows")))]
+            config.migrate_legacy_linux_dictation_default();
         }
         config.normalize_values();
         Ok(config)
@@ -994,7 +1008,7 @@ fn default_dictation_hotkey() -> &'static str {
     }
     #[cfg(not(any(target_os = "macos", target_os = "windows")))]
     {
-        "Ctrl+/"
+        "Ctrl+Alt+G"
     }
 }
 
@@ -1003,9 +1017,13 @@ fn default_dictation_hotkey_mode() -> &'static str {
     {
         "toggle"
     }
-    #[cfg(not(target_os = "macos"))]
+    #[cfg(target_os = "windows")]
     {
         "hold"
+    }
+    #[cfg(not(any(target_os = "macos", target_os = "windows")))]
+    {
+        "toggle"
     }
 }
 
@@ -7667,10 +7685,10 @@ mod tests {
 
     #[cfg(all(not(target_os = "macos"), not(target_os = "windows")))]
     #[test]
-    fn app_config_new_install_keeps_ctrl_slash_on_linux() {
+    fn app_config_new_install_uses_ctrl_alt_g_toggle_on_linux() {
         let config = AppConfig::new_install_default();
-        assert_eq!(config.hotkey, "Ctrl+/");
-        assert_eq!(config.hotkey_mode, "auto");
+        assert_eq!(config.hotkey, "Ctrl+Alt+G");
+        assert_eq!(config.hotkey_mode, "toggle");
         assert_eq!(config.ask_hotkey, "Ctrl+.");
         assert_eq!(
             config
