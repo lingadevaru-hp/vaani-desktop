@@ -14,6 +14,7 @@ const assets = {
   __SITE_SVG__: read("vaani.svg"),
   __PRIVACY_HTML__: read("privacy.html"),
   __TERMS_HTML__: read("terms.html"),
+  __OG_PNG__: readFileSync(join(site, "og.png")).toString("base64"),
 };
 
 let src = readFileSync(join(here, "worker.js"), "utf8");

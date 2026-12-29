@@ -30,8 +30,9 @@ async function resolveDownloads() {
       if (typeof asset?.url !== 'string' || !URL.canParse(asset.url, feed)) continue;
       const url = new URL(asset.url, feed);
       const extension = os === 'linux' ? '.appimage' : '.exe';
+      const path = url.pathname.toLowerCase();
       if (url.origin !== feed.origin || url.username || url.password ||
-          !url.pathname.toLowerCase().endsWith(extension)) continue;
+          !(path.endsWith(extension) || path === '/download/' + os)) continue;
       $$('[data-platform="' + os + '"]').forEach(link => { link.href = url.href; });
     }
   } catch {

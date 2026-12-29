@@ -2,6 +2,7 @@ const FAVICON_SVG = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'
 const SITE_CSS = "__SITE_CSS__";
 const SITE_JS = "__SITE_JS__";
 const SITE_SVG = "__SITE_SVG__";
+const OG_PNG_B64 = "__OG_PNG__";
 const PRIVACY_HTML = "__PRIVACY_HTML__";
 const TERMS_HTML = "__TERMS_HTML__";
 const HTML = "__SITE_HTML__";
@@ -178,6 +179,12 @@ export default {
     if (url.pathname === "/style.css") return new Response(SITE_CSS, { headers: { "content-type": "text/css; charset=utf-8", "cache-control": "public, max-age=300" } });
     if (url.pathname === "/launch.js") return new Response(SITE_JS, { headers: { "content-type": "text/javascript; charset=utf-8", "cache-control": "public, max-age=300" } });
     if (url.pathname === "/vaani.svg") return new Response(SITE_SVG, { headers: { "content-type": "image/svg+xml", "cache-control": "public, max-age=86400" } });
+    if (url.pathname === "/og.png") {
+      const bin = atob(OG_PNG_B64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new Response(bytes, { headers: { "content-type": "image/png", "cache-control": "public, max-age=86400" } });
+    }
     if (url.pathname === "/en/download") return Response.redirect(url.origin + "/download/windows", 302);
     if (url.pathname === "/en/privacy") return new Response(PRIVACY_HTML, { headers: { "content-type": "text/html; charset=utf-8" } });
     if (url.pathname === "/en/terms") return new Response(TERMS_HTML, { headers: { "content-type": "text/html; charset=utf-8" } });
