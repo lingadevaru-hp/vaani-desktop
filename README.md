@@ -12,7 +12,7 @@ The default brain is **Vaani Brain** — a free Cloudflare Workers AI proxy: Whi
 - **Voice edit** — select text (or use the last text Vaani wrote), press `Ctrl+Alt+E`, say "make it funnier" / "make it shorter" / "translate to English". The text is rewritten in place.
 - **Any app** — the floating capsule does not steal focus; text is inserted with clipboard paste (or SendInput).
 - **Ask mode** — one-shot voice question, answer shown in a small window.
-- **No API key needed** — defaults point to `https://vaani-brain.thoshan.workers.dev/v1` with the shared key `vaani-free`. You can switch to your own provider (OpenAI, Groq, Gemini, Ollama, custom OpenAI-compatible) in Settings.
+- **No API key needed** — defaults point to `https://vaani.lingadevaru.net/v1` with the shared key `vaani-free`. You can switch to your own provider (OpenAI, Groq, Gemini, Ollama, custom OpenAI-compatible) in Settings.
 - Tray icon, auto-start, history, dictionary, scenes, translation — all built in.
 
 ## Install (Windows 10/11)

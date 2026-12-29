@@ -2,7 +2,7 @@ export const DEVELOPMENT_CLOUD_PREFIX = '/__vaani_cloud'
 
 export async function cloudFetch(input: RequestInfo | URL, init?: RequestInit): Promise<Response> {
   const source = input instanceof Request ? input.url : String(input)
-  const apiBase = import.meta.env.VITE_API_BASE_URL ?? 'https://vaani.thoshan.workers.dev'
+  const apiBase = import.meta.env.VITE_API_BASE_URL ?? 'https://vaani.lingadevaru.net'
   const destination = new URL(source)
   if (
     destination.origin !== new URL(apiBase).origin ||

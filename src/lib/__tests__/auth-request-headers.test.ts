@@ -28,7 +28,7 @@ describe('auth Request header preservation', () => {
     const controller = new AbortController()
     const reason = new Error('Synthetic Request cancellation')
     controller.abort(reason)
-    const request = new Request('https://vaani.thoshan.workers.dev/api/auth/get-session', {
+    const request = new Request('https://vaani.lingadevaru.net/api/auth/get-session', {
       signal: controller.signal,
     })
     await expect(transport.fetch!(request)).rejects.toBe(reason)
@@ -45,7 +45,7 @@ describe('auth Request header preservation', () => {
         }),
     )
     const controller = new AbortController()
-    const request = new Request('https://vaani.thoshan.workers.dev/api/auth/get-session', {
+    const request = new Request('https://vaani.lingadevaru.net/api/auth/get-session', {
       signal: controller.signal,
     })
     const outcome = transport.fetch!(request).catch((error: unknown) => error)
@@ -60,7 +60,7 @@ describe('auth Request header preservation', () => {
     const original = new AbortController()
     original.abort(new Error('Synthetic original cancellation'))
     const replacement = new AbortController()
-    const request = new Request('https://vaani.thoshan.workers.dev/api/auth/get-session', {
+    const request = new Request('https://vaani.lingadevaru.net/api/auth/get-session', {
       signal: original.signal,
     })
     await transport.fetch!(request, { signal: replacement.signal })
@@ -69,9 +69,9 @@ describe('auth Request header preservation', () => {
 
   it.each([
     'https://untrusted.example.test/api/auth/get-session',
-    'http://vaani.thoshan.workers.dev/api/auth/get-session',
-    'https://vaani.thoshan.workers.dev:444/api/auth/get-session',
-    'https://user:password@vaani.thoshan.workers.dev/api/auth/get-session',
+    'http://vaani.lingadevaru.net/api/auth/get-session',
+    'https://vaani.lingadevaru.net:444/api/auth/get-session',
+    'https://user:password@vaani.lingadevaru.net/api/auth/get-session',
   ])(
     'rejects an untrusted authentication destination before reading the vault: %s',
     async (url) => {
@@ -93,14 +93,14 @@ describe('auth Request header preservation', () => {
   })
 
   it('rejects redirects even when the caller requests automatic following', async () => {
-    await transport.fetch!('https://vaani.thoshan.workers.dev/api/auth/get-session', {
+    await transport.fetch!('https://vaani.lingadevaru.net/api/auth/get-session', {
       redirect: 'follow',
     })
     expect(vi.mocked(fetch).mock.calls[0][1]?.redirect).toBe('error')
   })
 
   it('keeps headers supplied by a Request without replacing its authorization', async () => {
-    const request = new Request('https://vaani.thoshan.workers.dev/api/auth/get-session', {
+    const request = new Request('https://vaani.lingadevaru.net/api/auth/get-session', {
       headers: { Authorization: 'Bearer explicit-token', 'X-Request-ID': 'request-1' },
     })
     await transport.fetch!(request)
@@ -112,7 +112,7 @@ describe('auth Request header preservation', () => {
   })
 
   it('applies init headers over Request headers and adds the vault token when absent', async () => {
-    const request = new Request('https://vaani.thoshan.workers.dev/api/auth/get-session', {
+    const request = new Request('https://vaani.lingadevaru.net/api/auth/get-session', {
       headers: { 'X-Request-ID': 'original', Accept: 'application/json' },
     })
     await transport.fetch!(request, { headers: { 'X-Request-ID': 'override' } })

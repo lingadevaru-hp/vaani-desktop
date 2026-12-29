@@ -426,7 +426,7 @@ mod tests {
         let provider = CloudLlmProvider::with_client(
             Client::builder()
                 .no_proxy()
-                .resolve("vaani.thoshan.workers.dev", "127.0.0.1:9".parse().unwrap())
+                .resolve("vaani.lingadevaru.net", "127.0.0.1:9".parse().unwrap())
                 .timeout(std::time::Duration::from_millis(100))
                 .build()
                 .unwrap(),

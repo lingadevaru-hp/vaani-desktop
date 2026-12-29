@@ -315,7 +315,7 @@ describe('AccountPage cancelled OAuth requests', () => {
       let newState = ''
       mocks.claimCallback.mockImplementationOnce(async () => {
         newState = generateOAuthState()
-        return `https://vaani.thoshan.workers.dev/auth/callback?desktop=${newState}`
+        return `https://vaani.lingadevaru.net/auth/callback?desktop=${newState}`
       })
 
       render(<AccountPage />)
@@ -329,7 +329,7 @@ describe('AccountPage cancelled OAuth requests', () => {
 
       await act(async () => {
         if (outcome === 'failure') fail(new TypeError('old request failed'))
-        else finish(`https://vaani.thoshan.workers.dev/auth/callback?desktop=${oldState}`)
+        else finish(`https://vaani.lingadevaru.net/auth/callback?desktop=${oldState}`)
       })
 
       expect(getPendingOAuthVerifier(newState)).toBe(verifier)

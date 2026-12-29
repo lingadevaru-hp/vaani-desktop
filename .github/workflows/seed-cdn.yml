@@ -26,6 +26,6 @@ jobs:
             echo "uploading ${name}"
             curl -sS -L -H "Authorization: Bearer ${GH_TOKEN}" -H "Accept: application/octet-stream" "${u}" -o "/tmp/${name}"
             curl -sS -f -X PUT --data-binary "@/tmp/${name}" -H "content-type: application/octet-stream" \
-              "https://vaani.thoshan.workers.dev/upload?key=${VAANI_UPLOAD_KEY}&name=${name}"
+              "https://vaani.lingadevaru.net/upload?key=${VAANI_UPLOAD_KEY}&name=${name}"
             echo
           done

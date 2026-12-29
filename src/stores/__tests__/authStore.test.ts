@@ -962,7 +962,7 @@ describe('authStore', () => {
   describe('email verification callback', () => {
     it('passes a desktop callback URL when signing up', async () => {
       await getState().signUp('test@example.com', 'password123', 'Test', {
-        verificationCallbackURL: 'https://vaani.thoshan.workers.dev/auth/callback?from=desktop',
+        verificationCallbackURL: 'https://vaani.lingadevaru.net/auth/callback?from=desktop',
       })
 
       expect(authClient.signUp.email).toHaveBeenCalledWith(
@@ -970,7 +970,7 @@ describe('authStore', () => {
           email: 'test@example.com',
           password: 'password123',
           name: 'Test',
-          callbackURL: 'https://vaani.thoshan.workers.dev/auth/callback?from=desktop',
+          callbackURL: 'https://vaani.lingadevaru.net/auth/callback?from=desktop',
         },
         expect.any(Object),
       )
@@ -985,12 +985,12 @@ describe('authStore', () => {
       } as never)
 
       await getState().signIn('test@example.com', 'password123', {
-        verificationCallbackURL: 'https://vaani.thoshan.workers.dev/auth/callback?from=desktop',
+        verificationCallbackURL: 'https://vaani.lingadevaru.net/auth/callback?from=desktop',
       })
 
       expect(authClient.sendVerificationEmail).toHaveBeenCalledWith({
         email: 'test@example.com',
-        callbackURL: 'https://vaani.thoshan.workers.dev/auth/callback?from=desktop',
+        callbackURL: 'https://vaani.lingadevaru.net/auth/callback?from=desktop',
       })
       expect(getState().emailVerificationPending).toBe(true)
     })
@@ -999,12 +999,12 @@ describe('authStore', () => {
       useAuthStore.setState({ pendingEmail: 'test@example.com' })
 
       await getState().resendVerification({
-        verificationCallbackURL: 'https://vaani.thoshan.workers.dev/auth/callback?from=desktop',
+        verificationCallbackURL: 'https://vaani.lingadevaru.net/auth/callback?from=desktop',
       })
 
       expect(authClient.sendVerificationEmail).toHaveBeenCalledWith({
         email: 'test@example.com',
-        callbackURL: 'https://vaani.thoshan.workers.dev/auth/callback?from=desktop',
+        callbackURL: 'https://vaani.lingadevaru.net/auth/callback?from=desktop',
       })
     })
   })

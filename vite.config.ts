@@ -7,7 +7,7 @@ const host = process.env.TAURI_DEV_HOST
 
 export default defineConfig(async ({ mode }) => {
   const environment = loadEnv(mode, '.', '')
-  const apiBase = environment.VITE_API_BASE_URL ?? 'https://vaani.thoshan.workers.dev'
+  const apiBase = environment.VITE_API_BASE_URL ?? 'https://vaani.lingadevaru.net'
   const target = new URL(apiBase)
   if (target.protocol !== 'https:' && target.protocol !== 'http:') {
     throw new Error('VITE_API_BASE_URL must use HTTP or HTTPS')

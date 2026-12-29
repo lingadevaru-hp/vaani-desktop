@@ -4,7 +4,7 @@
   "models": [
     {
       "provider": "cloud",
-      "baseUrl": "https://vaani.thoshan.workers.dev/api/proxy",
+      "baseUrl": "https://vaani.lingadevaru.net/api/proxy",
       "model": "default",
       "capability": "certified"
     }

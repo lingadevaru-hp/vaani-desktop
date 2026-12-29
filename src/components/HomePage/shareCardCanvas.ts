@@ -8,7 +8,7 @@ import type {
 
 export const SHARE_IMAGE_SCALE = 2.5
 export const SHARE_CARD_WIDTH = 512
-export const SHARE_DOMAIN = 'vaani.thoshan.workers.dev'
+export const SHARE_DOMAIN = 'vaani.lingadevaru.net'
 
 export function shareCardSize(kind: ShareCardKind) {
   return { width: SHARE_CARD_WIDTH, height: kind === 'insights' ? 460.8 : 288 }

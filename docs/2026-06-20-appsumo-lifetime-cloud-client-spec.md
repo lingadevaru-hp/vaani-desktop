@@ -86,7 +86,7 @@ Client decision:
 
 ## 5. Non-Goals
 
-1. Do not implement AppSumo license activation in the desktop app unless the web flow is unavailable. Activation should primarily happen on vaani.thoshan.workers.dev.
+1. Do not implement AppSumo license activation in the desktop app unless the web flow is unavailable. Activation should primarily happen on vaani.lingadevaru.net.
 2. Do not remove BYOK providers.
 3. Do not expose model names, token counts, or provider internals to end users.
 4. Do not implement team seats in Vaani for this release.

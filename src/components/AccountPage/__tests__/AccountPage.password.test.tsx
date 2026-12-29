@@ -951,7 +951,7 @@ describe('AccountPage password controls', () => {
     fireEvent.click(screen.getByRole('button', { name: '发送重置链接' }))
 
     await waitFor(() => {
-      expect(openUrl).toHaveBeenCalledWith('https://vaani.thoshan.workers.dev/zh/login?mode=forgot')
+      expect(openUrl).toHaveBeenCalledWith('https://vaani.lingadevaru.net/zh/login?mode=forgot')
     })
     expect(requestPasswordReset).not.toHaveBeenCalled()
   })

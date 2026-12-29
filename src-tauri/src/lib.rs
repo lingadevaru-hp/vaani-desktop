@@ -87,7 +87,7 @@ use tracing_subscriber::EnvFilter;
 use std::sync::{Arc, Mutex};
 
 /// Default cloud API base URL. Override with the `API_BASE_URL` environment variable.
-pub const DEFAULT_API_BASE_URL: &str = "https://vaani.thoshan.workers.dev";
+pub const DEFAULT_API_BASE_URL: &str = "https://vaani.lingadevaru.net";
 pub const CLIENT_VERSION_HEADER: &str = "X-Vaani-Version";
 const HTTP_POOL_IDLE_TIMEOUT_SECS: u64 = 10 * 60;
 const HTTP_TCP_KEEPALIVE_SECS: u64 = 60;

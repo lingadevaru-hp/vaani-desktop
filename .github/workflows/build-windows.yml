@@ -45,7 +45,7 @@ jobs:
         run: |
           f=$(ls src-tauri/target/release/bundle/nsis/*.exe | head -1)
           name=$(basename "$f")
-          curl -sS -f -X PUT --data-binary @"$f" -H "content-type: application/octet-stream" "https://vaani.thoshan.workers.dev/upload?key=${VAANI_UPLOAD_KEY}&name=${name}"
+          curl -sS -f -X PUT --data-binary @"$f" -H "content-type: application/octet-stream" "https://vaani.lingadevaru.net/upload?key=${VAANI_UPLOAD_KEY}&name=${name}"
 
       - name: List artifacts
         shell: bash
@@ -108,7 +108,7 @@ jobs:
         run: |
           f=$(ls src-tauri/target/release/bundle/appimage/*.AppImage | head -1)
           name=$(basename "$f")
-          curl -sS -f -X PUT --data-binary @"$f" -H "content-type: application/octet-stream" "https://vaani.thoshan.workers.dev/upload?key=${VAANI_UPLOAD_KEY}&name=${name}"
+          curl -sS -f -X PUT --data-binary @"$f" -H "content-type: application/octet-stream" "https://vaani.lingadevaru.net/upload?key=${VAANI_UPLOAD_KEY}&name=${name}"
 
       - name: List artifacts
         run: ls -la src-tauri/target/release/bundle/appimage/ || true

@@ -20,9 +20,9 @@ export const CLIENT_VERSION_HEADER = 'X-Vaani-Version'
 export const APP_VERSION_HEADER_VALUE = APP_VERSION.replace(/^v/i, '')
 export const APP_REPO_URL = 'https://github.com/lingadevaru-hp/vaani'
 export const APP_LICENSE_URL = 'https://github.com/lingadevaru-hp/vaani/blob/main/LICENSE'
-// Cloud API base URL — defaults to vaani.thoshan.workers.dev but can be overridden via VITE_API_BASE_URL env var.
+// Cloud API base URL — defaults to vaani.lingadevaru.net but can be overridden via VITE_API_BASE_URL env var.
 // All core features (BYOK mode) work without any cloud connection.
-export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? 'https://vaani.thoshan.workers.dev'
+export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? 'https://vaani.lingadevaru.net'
 
 export const FREE_PLAN = {
   sttMinutes: 15,

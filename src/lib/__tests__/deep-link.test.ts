@@ -552,7 +552,7 @@ describe('deep-link OAuth callback', () => {
   it('exchanges a development callback through the cloud proxy with PKCE intact', async () => {
     vi.stubEnv('DEV', true)
     vi.stubEnv('MODE', 'development')
-    vi.stubEnv('VITE_API_BASE_URL', 'https://vaani.thoshan.workers.dev')
+    vi.stubEnv('VITE_API_BASE_URL', 'https://vaani.lingadevaru.net')
     const module = await import('../deep-link')
     const state = module.generateOAuthState()
     const verifier = module.getPendingOAuthVerifier(state)
