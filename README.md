@@ -4,7 +4,7 @@
 
 Press a hotkey, speak in Kannada, Hindi, English or Hinglish, and Vaani turns what you said into a clean, ready-to-send message at your cursor — in WhatsApp, Gmail, Slack, Notepad, a browser, anywhere.
 
-The default brain is **Vaani Brain** — a free Cloudflare Workers AI proxy: Whisper large-v3-turbo for speech, Llama 3.3 70B for rewriting. No API key to set up.
+The default brain is **Vaani Brain** — a Sarvam AI proxy: Saaras v4 for speech-to-text, Sarvam 105B for rewriting, Bulbul v4 Flash for speech. No API key to set up.
 
 ## What it does
 
@@ -28,13 +28,14 @@ The worker lives in this repo under `worker/` (deployed to Cloudflare Workers wi
 
 | Route | What it does |
 |---|---|
-| `POST /v1/audio/transcriptions` | OpenAI-compatible multipart upload → Workers AI `@cf/openai/whisper-large-v3-turbo` |
-| `POST /v1/chat/completions` | OpenAI-compatible chat (streaming SSE supported) → `@cf/meta/llama-3.3-70b-instruct-fp8-fast` |
-| `GET /v1/models` | lists the two models |
+| `POST /v1/audio/transcriptions` | OpenAI-compatible multipart upload → Sarvam `saaras:v4` |
+| `POST /v1/chat/completions` | OpenAI-compatible chat (streaming SSE supported) → Sarvam `sarvam-105b-conversations` |
+| `POST /v1/audio/speech` | text to speech → Sarvam `bulbul:v4-flash` |
+| `GET /v1/models` | lists the models |
 
-Auth: `Authorization: Bearer vaani-free` (change `VAANI_KEY` in `worker/wrangler.toml` to rotate).
+Auth: `Authorization: Bearer vaani-free` (change `VAANI_KEY` in `worker/wrangler.toml` to rotate). The Sarvam key is a Worker secret: `wrangler secret put SARVAM_API_KEY`.
 
-Cloudflare Workers AI free plan: 10,000 neurons/day (resets 00:00 UTC). A typical dictation uses a handful of neurons.
+Sarvam AI: speech-to-text is billed per minute of audio, chat per token (see Sarvam pricing).
 
 ## Build
 

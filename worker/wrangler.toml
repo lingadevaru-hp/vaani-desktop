@@ -2,8 +2,8 @@ name = "vaani-brain"
 main = "index.js"
 compatibility_date = "2026-01-01"
 
-[ai]
-binding = "AI"
-
 [vars]
 VAANI_KEY = "vaani-free"
+
+# Secret (set with: wrangler secret put SARVAM_API_KEY)
+# SARVAM_API_KEY = "<sarvam api key>"

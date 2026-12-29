@@ -606,14 +606,14 @@ impl Default for AppConfig {
             stt_language: "multi".to_string(),
             stt_custom_preset: crate::stt::config::CUSTOM_WHISPER_PRESET_SPEACHES.to_string(),
             stt_custom_base_url: "https://vaani.lingadevaru.net/v1".to_string(),
-            stt_custom_model: "whisper-large-v3-turbo".to_string(),
+            stt_custom_model: "saaras:v4".to_string(),
             stt_volcengine_resource_id: crate::stt::volcengine::VOLCENGINE_SEEDASR_RESOURCE_ID
                 .to_string(),
             stt_aliyun_qwen_region:
                 crate::stt::aliyun_qwen3_asr::ALIYUN_QWEN3_ASR_REGION_CHINA_MAINLAND.to_string(),
             llm_provider: "openai".to_string(),
             llm_api_key: "vaani-free".to_string(),
-            llm_model: "llama-3.3-70b-instruct".to_string(),
+            llm_model: "sarvam-105b-conversations".to_string(),
             llm_base_url: "https://vaani.lingadevaru.net/v1".to_string(),
             polish_enabled: true,
             context_adaptation_enabled: true,
