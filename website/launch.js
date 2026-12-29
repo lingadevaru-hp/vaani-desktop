@@ -12,6 +12,34 @@ const dialog = $('dialog');
 const player = scene.cloneNode(true);
 $('#player').append(player);
 
+const desktopLinux = /Linux/i.test(navigator.userAgent) && !/Android|CrOS/i.test(navigator.userAgent);
+const shortcut = desktopLinux ? 'Ctrl + /' : 'Right Alt';
+$$('[data-shortcut]').forEach(label => { label.textContent = shortcut; });
+
+// Prefer the same release feed as the desktop updater. Keep the public download
+// page as the fallback for missing builds, blocked cross-origin reads or no JS.
+async function resolveDownloads() {
+  const feed = new URL('https://vaani.lingadevaru.net/updates/latest.json');
+  try {
+    const response = await fetch(feed, {credentials: 'omit', referrerPolicy: 'no-referrer'});
+    if (!response.ok) return;
+    const {platforms} = await response.json();
+    for (const [os, format] of [['linux', 'appimage'], ['windows', 'nsis']]) {
+      const target = os + '-x86_64';
+      const asset = platforms?.[target + '-' + format] ?? platforms?.[target];
+      if (typeof asset?.url !== 'string' || !URL.canParse(asset.url, feed)) continue;
+      const url = new URL(asset.url, feed);
+      const extension = os === 'linux' ? '.appimage' : '.exe';
+      if (url.origin !== feed.origin || url.username || url.password ||
+          !url.pathname.toLowerCase().endsWith(extension)) continue;
+      $$('[data-platform="' + os + '"]').forEach(link => { link.href = url.href; });
+    }
+  } catch {
+    // The two platform links still work without the optional feed.
+  }
+}
+resolveDownloads();
+
 function openMenu(open) {
   menu.setAttribute('aria-expanded', String(open));
   nav.classList.toggle('open', open);
@@ -52,7 +80,7 @@ function showStage(root, stage, phrase = speech) {
   root.dataset.stage = stage;
   root.querySelector('.message span').textContent = stage === 2 ? polished : '';
   root.querySelector('.heard span').textContent = [
-    'Hold Right Alt to speak', phrase || 'Listening…', 'Text inserted'
+    'Hold ' + shortcut + ' to speak', phrase || 'Listening…', 'Text inserted'
   ][stage];
 }
 let selected = -1;

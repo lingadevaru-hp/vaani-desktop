@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#fcfcff">
-  <meta name="description" content="Meet Vaani, voice typing for Windows. Speak in English, Kannada, Hindi or Hinglish and put polished text right at your cursor.">
-  <title>Vaani — Voice typing for Windows</title>
+  <meta name="description" content="Meet Vaani, voice typing for Windows and Linux. Speak in English, Kannada, Hindi or Hinglish and put polished text right at your cursor.">
+  <title>Vaani — Voice typing for Windows and Linux</title>
   <link rel="icon" href="./vaani.svg">
   <link rel="stylesheet" href="./style.css">
   <script src="./launch.js" defer></script>
@@ -13,6 +13,10 @@
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
     <symbol id="windows" viewBox="0 0 20 20"><path fill="currentColor" d="M1 1h8.3v8.3H1zm9.7 0H19v8.3h-8.3zM1 10.7h8.3V19H1zm9.7 0H19V19h-8.3z"/></symbol>
+    <symbol id="linux" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12 1c-3.2 0-4.4 2.4-4.4 5.6 0 4.3-4.4 6.4-4.4 11.1 0 .9-2 2.6-1.1 3.3 1.2.8 4.8 1.9 6.1 1.8 1-.1 1.6-1.1 1.8-1.6a12 12 0 0 0 4 0c.2.5.8 1.5 1.8 1.6 1.3.1 4.9-1 6.1-1.8.9-.7-1.1-2.4-1.1-3.3 0-4.7-4.4-6.8-4.4-11.1C16.4 3.4 15.2 1 12 1Z"/>
+      <g fill="var(--belly,white)"><ellipse cx="10.3" cy="6" rx="1.1" ry="1.5"/><ellipse cx="13.7" cy="6" rx="1.1" ry="1.5"/><path d="M9 8.3 12 7l3 1.3-3 1.8ZM7.3 17.8c-.6-2.5.7-5.3 2.3-7.6l2.4 1.4 2.4-1.4c1.6 2.3 2.9 5.1 2.3 7.6-2.7 2.5-6.7 2.5-9.4 0Z"/></g>
+    </symbol>
     <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4.6c0-1.4 1.4-2.1 2.6-1.4l12 7.4c1 .6 1 2.2 0 2.8l-12 7.4C7.4 21.5 6 20.8 6 19.4Z"/></symbol>
     <symbol id="pause" viewBox="0 0 24 24"><path fill="currentColor" d="M5 4a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1zm9 0a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1z"/></symbol>
     <symbol id="mic" viewBox="0 0 24 24"><g stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="2" width="6" height="13" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4m-3 0h6"/></g></symbol>
@@ -27,7 +31,7 @@
         <a href="#languages">Languages</a>
         <a href="#faq">FAQ</a>
       </nav>
-      <a class="button black small" href="https://vaani.lingadevaru.net/en/download">Get Vaani</a>
+      <a class="button black small" href="#download">Get Vaani</a>
       <button class="menu" aria-expanded="false" aria-controls="links" aria-label="Menu"><i></i><i></i></button>
     </div>
   </header>
@@ -35,16 +39,17 @@
     <section id="overview">
       <div class="intro">
         <h1>Speak naturally.<br><em>Write beautifully.</em></h1>
-        <p>Vaani turns your voice into polished text, right where<br class="wide"> you type. In any Windows app.</p>
+        <p>Vaani turns your voice into polished text, right where<br class="wide"> you type on Windows and Linux.</p>
         <div class="actions">
-          <a class="button black" href="https://vaani.lingadevaru.net/en/download"><svg><use href="#windows"/></svg>Download for Windows</a>
+          <a class="button black" data-platform="windows" href="https://vaani.lingadevaru.net/en/download#:~:text=Windows"><svg aria-hidden="true"><use href="#windows"/></svg>Download for Windows</a>
+          <a class="button light" data-platform="linux" href="https://vaani.lingadevaru.net/en/download#:~:text=Linux"><svg aria-hidden="true"><use href="#linux"/></svg>Download for Linux</a>
           <button class="button light" data-demo><svg><use href="#play"/></svg>Watch demo</button>
         </div>
       </div>
       <div class="sound">
         <canvas aria-hidden="true"></canvas>
         <button class="capsule" data-demo aria-label="Play the Vaani voice typing demo">
-          <svg><use href="#mic"/></svg><span class="meter" aria-hidden="true"></span><span class="key">Right Alt</span>
+          <svg><use href="#mic"/></svg><span class="meter" aria-hidden="true"></span><span class="key" data-shortcut>Right Alt</span>
         </button>
       </div>
       <div class="under">
@@ -58,7 +63,7 @@
           <p class="label">How it works</p>
           <h2>From thought <br>to text.</h2>
           <div class="steps" role="group" aria-label="Dictation steps">
-            <button aria-pressed="true">Hold Right Alt<span>Place your cursor in a message or document, then hold the key to start.</span></button>
+            <button aria-pressed="true">Hold <b data-shortcut>Right Alt</b><span>Place your cursor in a message or document, then hold the shortcut to start.</span></button>
             <button aria-pressed="false">Speak freely<span>Say it your way. Pauses, ums and changes of mind are fine.</span></button>
             <button aria-pressed="false">Release to write<span>Vaani cleans up your words and pastes them at the cursor. Review before sending.</span></button>
           </div>
@@ -89,18 +94,22 @@
     <section id="faq" class="wrap">
       <h2>Questions?</h2>
       <div>
-        <details><summary>Where can I use Vaani?</summary><p>Use Vaani on Windows 10 or 11. Put your cursor in a text field in an app like WhatsApp, Gmail, Slack or Notepad. Vaani inserts text there so you can keep working in the same window.</p></details>
-        <details><summary>Can I change the shortcut?</summary><p>Yes. On Windows, the default is to hold Right Alt while you speak. You can change the shortcut and switch between hold and toggle modes in Settings.</p></details>
-        <details><summary>Can I translate while I dictate?</summary><p>Choose a target language in Vaani, then use the translation shortcut. The Windows default is Right Alt + Right Shift.</p></details>
+        <details><summary>Where can I use Vaani?</summary><p>Use Vaani on Windows 10 or 11, or on 64-bit x86 Linux. Put your cursor in a text field in an app like WhatsApp, Gmail, Slack or Notepad. Vaani inserts text there so you can keep working in the same window.</p></details>
+        <details><summary>How do I run Vaani on Linux?</summary><p>Download the x86-64 AppImage. In your file manager, open the file’s properties, allow it to run as a program, then open it. Hold Ctrl + / to dictate and release to insert your text.</p></details>
+        <details><summary>Can I change the shortcut?</summary><p>Yes. By default, hold Right Alt on Windows or Ctrl + / on Linux while you speak. You can change the shortcut and switch between hold and toggle modes in Settings.</p></details>
+        <details><summary>Can I translate while I dictate?</summary><p>Choose a target language in Vaani, then use the translation shortcut. Use Right Alt + Right Shift on Windows or Ctrl + Shift + / on Linux.</p></details>
         <details><summary>Do I need an API key?</summary><p>Vaani Brain is configured by default, so you can get started without your own API key. You can also choose a different provider in Settings.</p></details>
         <details><summary>Where does my audio go?</summary><p>The default Vaani Brain service processes speech and text in the cloud and needs an internet connection. If you switch providers, processing depends on your setup. Read the <a href="https://vaani.lingadevaru.net/en/privacy">privacy policy</a> for details.</p></details>
       </div>
     </section>
-    <section class="end">
+    <section id="download" class="end">
       <img src="./vaani.svg" alt="" width="68" height="68">
       <h2>Give your keyboard<br><em>a voice.</em></h2>
-      <a class="button black" href="https://vaani.lingadevaru.net/en/download"><svg><use href="#windows"/></svg>Download for Windows</a>
-      <p>Windows 10 and 11</p>
+      <div class="actions">
+        <a class="button black" data-platform="windows" href="https://vaani.lingadevaru.net/en/download#:~:text=Windows"><svg aria-hidden="true"><use href="#windows"/></svg>Download for Windows</a>
+        <a class="button light" data-platform="linux" href="https://vaani.lingadevaru.net/en/download#:~:text=Linux"><svg aria-hidden="true"><use href="#linux"/></svg>Download for Linux</a>
+      </div>
+      <p>Windows 10/11 · Linux AppImage (x86-64)</p>
     </section>
   </main>
   <footer class="wrap"><a class="brand" href="#overview"><img src="./vaani.svg" alt="" width="32" height="32">Vaani</a><a href="https://vaani.lingadevaru.net/en/privacy">Privacy</a><a href="https://vaani.lingadevaru.net/en/terms">Terms</a></footer>
